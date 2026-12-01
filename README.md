@@ -6,7 +6,7 @@ Modelify Studio is being built as a self-hostable workspace for turning garment 
 
 > **Project status: Early development.** The repository is being rebuilt from an empty starting point. Features described in the roadmap are planned unless the code and documentation explicitly say otherwise. The first milestone focuses on the application foundation and a reliable end-to-end image-generation path.
 
-[简体中文](README.zh-CN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Roadmap](docs/ROADMAP.md) · [Wiki / User Guides](docs/wiki/Home.md) · [Contributing](CONTRIBUTING.md)
 
 ## Goals
 
