@@ -34,7 +34,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the current design decisions and [D
 
 ## Getting started
 
-The runnable development environment is not yet implemented. Setup instructions will be added as the first application milestone lands.
+The repository now includes an initial web shell and workspace scaffold, but the full development environment is not ready yet. The lockfile, database, queue consumers, storage integration, and Docker Compose setup are still in progress. See [Development](docs/DEVELOPMENT.md) for the current status.
 
 For now, contributors can review the design documents and help shape the project:
 
