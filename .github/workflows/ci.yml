@@ -29,7 +29,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: pnpm
 
       # The first lockfile will be committed after the scaffold is installed
       # and verified in a local development environment.
