@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository is at the documentation and project-foundation stage. The executable application workspace, dependency lockfile and Docker Compose environment have not yet been added. Do not treat the commands below as available until the corresponding milestone is implemented.
+The repository now contains the initial pnpm workspace, a minimal Next.js web shell, and a placeholder worker entry point. The dependency lockfile, database integration, queue consumers, storage integration, and Docker Compose environment have not yet been added. The worker does not process jobs yet, and the web shell is not a functioning generation studio.
 
 ## Planned toolchain
 
