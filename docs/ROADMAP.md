@@ -7,7 +7,7 @@ This roadmap describes intended work. A checkbox is marked complete only after i
 - [x] Create the public repository.
 - [x] Establish project overview and initial architecture decisions.
 - [x] Add Apache-2.0 license and contribution/security guidance.
-- [ ] Add application workspace and pinned toolchain.
+- [x] Add initial pnpm workspace, pinned toolchain, and web/worker package scaffolds.
 - [ ] Add CI for formatting, linting, type checking, tests and build.
 - [ ] Add Docker Compose for local dependencies.
 
