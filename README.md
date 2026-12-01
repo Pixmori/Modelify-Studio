@@ -6,6 +6,8 @@ Modelify Studio is being built as a self-hostable workspace for turning garment 
 
 > **Project status: Early development.** The repository is being rebuilt from an empty starting point. Features described in the roadmap are planned unless the code and documentation explicitly say otherwise. The first milestone focuses on the application foundation and a reliable end-to-end image-generation path.
 
+[简体中文](README.zh-CN.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
 ## Goals
 
 - Run independently with Docker Compose.
@@ -45,7 +47,7 @@ For now, contributors can review the design documents and help shape the project
 
 ## License
 
-Modelify Studio is intended to be released under the [Apache License 2.0](LICENSE).
+Modelify Studio is released under the [Apache License 2.0](LICENSE).
 
 ## Project relationship
 
