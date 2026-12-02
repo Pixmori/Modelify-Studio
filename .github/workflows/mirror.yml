@@ -1,0 +1,56 @@
+name: Mirror repositories
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    name: Sync GitHub to Gitee and GitLab
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate mirror credentials
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          test -n "$GITEE_TOKEN" || { echo "::error::Missing GITEE_TOKEN repository secret"; exit 1; }
+          test -n "$GITLAB_TOKEN" || { echo "::error::Missing GITLAB_TOKEN repository secret"; exit 1; }
+
+      - name: Clone complete Git history and refs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          AUTH="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" \
+            clone --mirror "https://github.com/${GITHUB_REPOSITORY}.git" mirror.git
+
+      - name: Push mirror to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          AUTH="$(printf 'waiting:%s' "$GITEE_TOKEN" | base64 -w0)"
+          git -C mirror.git \
+            -c http.https://gitee.com/.extraheader="AUTHORIZATION: basic $AUTH" \
+            push --mirror https://gitee.com/waiting/modelify-studio.git
+
+      - name: Push mirror to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          AUTH="$(printf 'oauth2:%s' "$GITLAB_TOKEN" | base64 -w0)"
+          git -C mirror.git \
+            -c http.https://gitlab.com/.extraheader="AUTHORIZATION: basic $AUTH" \
+            push --mirror https://gitlab.com/modelify/Modelify-Studio.git
