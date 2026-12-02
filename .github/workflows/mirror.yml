@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - "**"
+    paths-ignore:
+      - ".github/workflows/mirror.yml"
     tags:
       - "**"
   workflow_dispatch:
