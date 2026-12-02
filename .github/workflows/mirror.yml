@@ -39,20 +39,44 @@ jobs:
           git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" \
             clone --mirror "https://github.com/${GITHUB_REPOSITORY}.git" mirror.git
 
+      - name: Configure non-interactive Git authentication
+        run: |
+          cat > "$RUNNER_TEMP/git-askpass.sh" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*)
+              case "$GIT_ASKPASS_HOST" in
+                gitee.com) printf '%s\n' "waiting" ;;
+                gitlab.com) printf '%s\n' "oauth2" ;;
+                *) exit 1 ;;
+              esac
+              ;;
+            *Password*)
+              case "$GIT_ASKPASS_HOST" in
+                gitee.com) printf '%s\n' "$GITEE_TOKEN" ;;
+                gitlab.com) printf '%s\n' "$GITLAB_TOKEN" ;;
+                *) exit 1 ;;
+              esac
+              ;;
+            *) exit 1 ;;
+          esac
+          EOF
+          chmod 700 "$RUNNER_TEMP/git-askpass.sh"
+
       - name: Push mirror to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
+          GIT_ASKPASS_HOST: gitee.com
+          GIT_TERMINAL_PROMPT: "0"
         run: |
-          AUTH="$(printf 'waiting:%s' "$GITEE_TOKEN" | base64 -w0)"
-          git -C mirror.git \
-            -c http.https://gitee.com/.extraheader="AUTHORIZATION: basic $AUTH" \
-            push --mirror https://gitee.com/waiting/modelify-studio.git
+          git -C mirror.git push --mirror https://gitee.com/waiting/modelify-studio.git
 
       - name: Push mirror to GitLab
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
+          GIT_ASKPASS_HOST: gitlab.com
+          GIT_TERMINAL_PROMPT: "0"
         run: |
-          AUTH="$(printf 'oauth2:%s' "$GITLAB_TOKEN" | base64 -w0)"
-          git -C mirror.git \
-            -c http.https://gitlab.com/.extraheader="AUTHORIZATION: basic $AUTH" \
-            push --mirror https://gitlab.com/modelify/Modelify-Studio.git
+          git -C mirror.git push --mirror https://gitlab.com/modelify/Modelify-Studio.git
