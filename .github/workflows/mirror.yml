@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - "**"
-    paths-ignore:
-      - ".github/workflows/mirror.yml"
     tags:
       - "**"
   workflow_dispatch:
@@ -21,7 +19,7 @@ jobs:
   mirror:
     name: Sync GitHub to Gitee and GitLab
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Validate mirror credentials
         env:
@@ -63,20 +61,27 @@ jobs:
           EOF
           chmod 700 "$RUNNER_TEMP/git-askpass.sh"
 
-      - name: Push mirror to Gitee
+      - name: Push branches and tags to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
           GIT_ASKPASS_HOST: gitee.com
           GIT_TERMINAL_PROMPT: "0"
         run: |
-          git -C mirror.git push --mirror https://gitee.com/waiting/modelify-studio.git
+          git -C mirror.git push --force --prune \
+            https://gitee.com/waiting/modelify-studio.git \
+            '+refs/heads/*:refs/heads/*' \
+            '+refs/tags/*:refs/tags/*'
 
-      - name: Push mirror to GitLab
+      - name: Push branches and tags to GitLab
+        if: always()
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
           GIT_ASKPASS_HOST: gitlab.com
           GIT_TERMINAL_PROMPT: "0"
         run: |
-          git -C mirror.git push --mirror https://gitlab.com/modelify/Modelify-Studio.git
+          git -C mirror.git push --force --prune \
+            https://gitlab.com/modelify/Modelify-Studio.git \
+            '+refs/heads/*:refs/heads/*' \
+            '+refs/tags/*:refs/tags/*'
