@@ -34,7 +34,7 @@ Modelify Studio 计划提供一个可独立部署的工作空间，通过可配�
 - [贡献指南](CONTRIBUTING.md)
 - [安全策略](SECURITY.md)
 
-当前尚未提供可运行的应用环境，开发者可以先参与架构和路线图讨论。
+仓库已提交 pnpm 锁文件。使用 Node.js 24，执行 `pnpm install --frozen-lockfile` 和 `pnpm dev` 可启动网页框架。数据库、队列处理和生成功能仍在开发中。
 
 ## 许可证
 

@@ -2,11 +2,22 @@
 
 ## Current status
 
-The repository now contains the initial pnpm workspace, a minimal Next.js web shell, and a placeholder worker entry point. The dependency lockfile, database integration, queue consumers, storage integration, and Docker Compose environment have not yet been added. The worker does not process jobs yet, and the web shell is not a functioning generation studio.
+The repository now contains the initial pnpm workspace, a minimal Next.js web shell, and a placeholder worker entry point. The pnpm lockfile is committed. Database integration, queue consumers, storage integration, and Docker Compose are still in progress. The worker does not process jobs yet, and the web shell is not a functioning generation studio.
 
-## Planned toolchain
+## Current local setup
 
-- Node.js LTS (pin the exact supported version before implementation)
+Use Node.js 24 (see `.nvmrc`) and the pnpm version in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Run `pnpm typecheck` and `pnpm build` to verify the workspace.
+
+## Toolchain
+
+- Node.js 24 (pinned in `.nvmrc`)
 - pnpm (pin through the package manager field and lockfile)
 - TypeScript
 - Next.js
