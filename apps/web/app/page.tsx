@@ -24,7 +24,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="Modelify Studio home">
-          <span className="brand-mark">M</span>
+          <img className="brand-mark" src="/icon.webp" alt="" width="34" height="34" />
           <span>MODELIFY <span className="brand-light">STUDIO</span></span>
         </a>
         <span className="topbar-label">OPEN SOURCE · SELF-HOSTED</span>
