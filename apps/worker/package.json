@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke:queue": "tsx src/queue-smoke.mts"
   },
   "dependencies": {
     "bullmq": "^5.63.0",

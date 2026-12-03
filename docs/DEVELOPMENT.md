@@ -15,6 +15,10 @@ pnpm dev
 
 Run `pnpm typecheck` and `pnpm build` to verify the workspace.
 
+## Queue smoke check
+
+With Redis 7 running locally, run `pnpm --filter @modelify-studio/worker smoke:queue`. The check submits a mock generation job, runs a worker, asserts the returned result, and removes its temporary queue. It connects to `REDIS_URL` or local Redis on port 6379.
+
 ## Toolchain
 
 - Node.js 24 (pinned in `.nvmrc`)
