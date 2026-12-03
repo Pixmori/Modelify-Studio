@@ -36,7 +36,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the current design decisions and [D
 
 ## Getting started
 
-The repository now includes an initial web shell and workspace scaffold, but the full development environment is not ready yet. The lockfile, database, queue consumers, storage integration, and Docker Compose setup are still in progress. See [Development](docs/DEVELOPMENT.md) for the current status.
+The repository includes a Next.js web shell, a worker scaffold, and a committed pnpm lockfile. Install with `pnpm install --frozen-lockfile` and start the web shell with `pnpm dev`. Database, queue processing, storage, and Docker Compose are still in progress. See [Development](docs/DEVELOPMENT.md) for the current status.
 
 For now, contributors can review the design documents and help shape the project:
 
