@@ -8,12 +8,15 @@ This roadmap describes intended work. A checkbox is marked complete only after i
 - [x] Establish project overview and initial architecture decisions.
 - [x] Add Apache-2.0 license and contribution/security guidance.
 - [x] Add initial pnpm workspace, pinned toolchain, and web/worker package scaffolds.
-- [ ] Add CI for formatting, linting, type checking, tests and build.
+- [x] Add CI for dependency installation, TypeScript checks, and the initial web build.
+- [ ] Extend CI with formatting, linting, unit/integration tests, and coverage gates.
+- [x] Add contribution templates and Dependabot configuration.
 - [ ] Add Docker Compose for local dependencies.
 
 ## Milestone 1 — First usable generation path
 
-- [ ] Web application shell and onboarding.
+- [x] Add a minimal Next.js web shell.
+- [ ] Implement onboarding and application navigation.
 - [ ] Authentication and user-scoped data access.
 - [ ] PostgreSQL schema and migrations.
 - [ ] Redis/BullMQ worker.

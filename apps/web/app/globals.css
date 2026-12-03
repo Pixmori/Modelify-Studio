@@ -22,7 +22,7 @@ a { color: inherit; text-decoration: none; }
 .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
-.brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(215,183,120,.6); color: var(--accent); font: 18px Georgia,serif; letter-spacing: 0; }
+.brand-mark { display: block; width: 34px; height: 34px; object-fit: cover; border-radius: 4px; }
 .brand-light { color: var(--muted); font-weight: 400; }
 .topbar-label, .eyebrow, .hero-note, .module-meta, .footer { font-size: 10px; letter-spacing: .14em; }
 .topbar-label { color: var(--muted); }

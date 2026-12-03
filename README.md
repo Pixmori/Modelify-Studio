@@ -6,6 +6,8 @@ Modelify Studio is being built as a self-hostable workspace for turning garment 
 
 > **Project status: Early development.** The repository is being rebuilt from an empty starting point. Features described in the roadmap are planned unless the code and documentation explicitly say otherwise. The first milestone focuses on the application foundation and a reliable end-to-end image-generation path.
 
+[简体中文](README.zh-CN.md) · [Roadmap](docs/ROADMAP.md) · [Wiki / User Guides](docs/wiki/Home.md) · [Contributing](CONTRIBUTING.md)
+
 ## Goals
 
 - Run independently with Docker Compose.
@@ -34,7 +36,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the current design decisions and [D
 
 ## Getting started
 
-The repository now includes an initial web shell and workspace scaffold, but the full development environment is not ready yet. The lockfile, database, queue consumers, storage integration, and Docker Compose setup are still in progress. See [Development](docs/DEVELOPMENT.md) for the current status.
+The repository includes a Next.js web shell, a worker scaffold, and a committed pnpm lockfile. Install with `pnpm install --frozen-lockfile` and start the web shell with `pnpm dev`. Database, queue processing, storage, and Docker Compose are still in progress. See [Development](docs/DEVELOPMENT.md) for the current status.
 
 For now, contributors can review the design documents and help shape the project:
 
@@ -45,7 +47,7 @@ For now, contributors can review the design documents and help shape the project
 
 ## License
 
-Modelify Studio is intended to be released under the [Apache License 2.0](LICENSE).
+Modelify Studio is released under the [Apache License 2.0](LICENSE).
 
 ## Project relationship
 
