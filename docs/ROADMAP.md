@@ -6,11 +6,12 @@ Modelify Studio is an open-source discovery and acquisition channel for Modelify
 
 - [x] Confirm Modelify as the core commercial product and Studio as its GitHub growth channel.
 - [x] Rewrite English and Simplified Chinese README.
-- [ ] Replace standalone SaaS product and architecture plans.
-- [ ] Update Wiki navigation and remove obsolete self-hosting/generation instructions.
-- [ ] Update repository description and topics.
-- [ ] Add clear, contextual Modelify links and attribution guidance.
-- [ ] Add a GitHub-to-Modelify measurement plan.
+- [x] Replace standalone SaaS product and architecture plans.
+- [x] Update Wiki navigation and remove obsolete self-hosting/generation instructions.
+- [ ] Update repository description and topics in GitHub settings.
+- [x] Add clear, contextual Modelify links and attribution guidance.
+- [x] Add a GitHub-to-Modelify measurement plan.
+- [x] Establish resource directories for prompts, tools, examples, and showcase assets.
 
 ## Phase 2 — Useful open-source resources
 
