@@ -1,55 +1,50 @@
 # Roadmap
 
-This roadmap describes intended work. A checkbox is marked complete only after implementation and acceptance checks exist in the repository.
+Modelify Studio is an open-source discovery and acquisition channel for Modelify, not a second SaaS product. This roadmap prioritizes useful public resources, developer discovery, and measurable referrals to [Modelify](https://modelify.fit).
 
-## Milestone 0 — Repository foundation
+## Phase 1 — Repository repositioning
 
-- [x] Create the public repository.
-- [x] Establish project overview and initial architecture decisions.
-- [x] Add Apache-2.0 license and contribution/security guidance.
-- [x] Add initial pnpm workspace, pinned toolchain, and web/worker package scaffolds.
-- [x] Add CI for dependency installation, TypeScript checks, and the initial web build.
-- [ ] Extend CI with formatting, linting, unit/integration tests, and coverage gates.
-- [x] Add contribution templates and Dependabot configuration.
-- [ ] Add Docker Compose for local dependencies.
+- [x] Confirm Modelify as the core commercial product and Studio as its GitHub growth channel.
+- [x] Rewrite English and Simplified Chinese README.
+- [ ] Replace standalone SaaS product and architecture plans.
+- [ ] Update Wiki navigation and remove obsolete self-hosting/generation instructions.
+- [ ] Update repository description and topics.
+- [ ] Add clear, contextual Modelify links and attribution guidance.
+- [ ] Add a GitHub-to-Modelify measurement plan.
 
-## Milestone 1 — First usable generation path
+## Phase 2 — Useful open-source resources
 
-- [x] Add a minimal Next.js web shell.
-- [ ] Implement onboarding and application navigation.
-- [ ] Authentication and user-scoped data access.
-- [ ] PostgreSQL schema and migrations.
-- [ ] Redis/BullMQ worker.
-- [ ] Secure asset upload and S3-compatible storage.
-- [ ] Provider interface and mock provider.
-- [ ] First real image provider integration.
-- [ ] End-to-end garment image generation.
-- [ ] Task status, timeout, retry and idempotency handling.
+- [ ] Publish a curated AI fashion photography prompt collection.
+- [ ] Publish e-commerce photography guides and image-quality checklists.
+- [ ] Organize licensed/owned fashion model reference assets and usage terms.
+- [ ] Publish practical before-and-after use cases with accurate product context.
+- [ ] Add a lightweight image preparation utility.
+- [ ] Add a lightweight image validation utility.
+- [ ] Add usage examples and tests for every published tool.
 
-## Milestone 2 — Studio workspace
+## Phase 3 — Developer discovery
 
-- [ ] Generation history and asset library.
-- [ ] Model library and model selection.
-- [ ] Prompt templates and generation settings.
-- [ ] Output inspection and source/output comparison.
-- [ ] Download and favorites.
+- [ ] Publish a reproducible Shopify-related example where the workflow and interfaces are verified.
+- [ ] Publish small Python and/or TypeScript utilities where they solve a real audience problem.
+- [ ] Add contributor-friendly issues and documentation.
+- [ ] Improve repository screenshots and social preview.
+- [ ] Publish technical tutorials targeting relevant developer and e-commerce searches.
 
-## Milestone 3 — Self-hosting and extensibility
+## Phase 4 — Ongoing acquisition and optimization
 
-- [ ] Docker production deployment guide.
-- [ ] Provider capability discovery and configuration UI.
-- [ ] OpenAI image provider.
-- [ ] Google Gemini image provider, subject to current API capability verification.
-- [ ] Operational health checks and backup guidance.
-- [ ] Security review and end-to-end deployment tests.
+- [ ] Publish one meaningful resource, guide, example, or tool improvement each week.
+- [ ] Review GitHub traffic, search terms, stars, forks, and referral clicks monthly.
+- [ ] Analyze Modelify visits and registrations attributed to GitHub.
+- [ ] Improve the README and calls to action based on measured behavior.
+- [ ] Prioritize content that attracts relevant merchants and developers, not vanity traffic.
 
-## Milestone 4 — Public v1.0
+## Out of scope
 
-- [ ] Complete documentation and screenshots.
-- [ ] Stable release and changelog.
-- [ ] Verified clean-install guide.
-- [ ] Contribution workflow and issue templates.
+- Building an independent image-generation engine.
+- Reimplementing Modelify's provider integrations, workers, queues, model library, accounts, or paid workspace.
+- Building a standalone SaaS backend, billing system, or credits system.
+- Shipping speculative SDKs or API examples before the corresponding Modelify interfaces exist.
 
 ## Release principle
 
-Roadmap items are plans, not implemented features. README and release notes must describe the actual state of the code, not aspirational functionality.
+Only mark a resource or tool complete after its content, instructions, and relevant verification are committed. Product capabilities must be described according to the current Modelify product, not roadmap assumptions.
