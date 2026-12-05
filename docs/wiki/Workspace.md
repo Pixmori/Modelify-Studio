@@ -1,27 +1,7 @@
-# Workspace
+# Modelify Product Workspace
 
-> **Status: Planned.** Workspace asset management and generation history are not yet implemented.
+The generation workspace and asset-management experience are part of the hosted [Modelify product](https://modelify.fit), not a feature that Modelify Studio will rebuild.
 
-## Intended purpose
+This repository may provide tutorials and visual examples that explain real workflows. Do not document speculative workspace controls, account behavior, or API operations as implemented features.
 
-The workspace is planned to provide one place to review:
-
-- Uploaded garment/source images.
-- Generation requests and their statuses.
-- Generated outputs.
-- Related prompt and model settings.
-- Downloadable assets.
-
-## Data ownership
-
-Workspace records and assets must be isolated by authenticated user. Private object-storage assets should be accessed through short-lived, authorized URLs rather than permanent public links.
-
-## Planned capabilities
-
-- Browse and filter generation history.
-- View source and generated images together.
-- Compare outputs.
-- Download generated assets.
-- Organize or favorite selected results.
-
-Exact controls and retention behavior will be documented after implementation.
+For the scope of this repository, see [Project Positioning](../PRODUCT.md).
