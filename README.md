@@ -1,54 +1,66 @@
 # Modelify Studio
 
-**An open-source AI fashion photography studio for e-commerce.**
+**Open-source resources, tools, and practical examples for AI fashion photography and e-commerce visuals.**
 
-Modelify Studio is being built as a self-hostable workspace for turning garment images into fashion-model photography with configurable AI image providers. It is an independent project: a running installation must not depend on Modelify.fit.
+Modelify Studio is the open-source growth and developer-resource project around [Modelify](https://modelify.fit). It helps developers, designers, and e-commerce teams explore AI-powered fashion photography through reusable resources, practical guides, lightweight tools, and real-world examples.
 
-> **Project status: Early development.** The repository is being rebuilt from an empty starting point. Features described in the roadmap are planned unless the code and documentation explicitly say otherwise. The first milestone focuses on the application foundation and a reliable end-to-end image-generation path.
+> **Important:** Modelify.fit is the core product. Modelify Studio is not a second image-generation SaaS and does not aim to rebuild Modelify's hosted generation engine, model library, job infrastructure, or paid product features.
 
-[简体中文](README.zh-CN.md) · [Roadmap](docs/ROADMAP.md) · [Wiki / User Guides](docs/wiki/Home.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Resources](docs/) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-## Goals
+## What you'll find here
 
-- Run independently with Docker Compose.
-- Let each installation configure its own AI provider credentials.
-- Upload and manage source garment images and generated assets.
-- Generate fashion imagery through a provider-neutral server-side interface.
-- Track asynchronous generation jobs and recover from failures.
-- Keep user data and provider secrets isolated and protected.
+- **Fashion photography resources** — practical guides, visual references, and quality checklists for fashion and e-commerce imagery.
+- **Prompt collections** — reusable prompt examples organized by fashion and product-photography use case.
+- **Lightweight developer tools** — image preparation and validation utilities that solve useful tasks without duplicating Modelify's generation engine.
+- **Examples and workflows** — practical demonstrations for e-commerce scenarios, including Shopify-related workflows where supported.
+- **Before-and-after showcases** — examples that explain the workflow and demonstrate what AI fashion photography can achieve.
 
-## Planned capabilities
+Content and tools are added incrementally. A resource is only marked available when its files and instructions are present in the repository.
 
-- **Generation Studio** — garment upload, model selection, generation settings and results.
-- **Provider integrations** — adapters for mature image-generation services, beginning with OpenAI and Google Gemini where their APIs and model capabilities support the requested workflow.
-- **Worker queue** — background processing, status tracking, retry handling and idempotency.
-- **Workspace** — generation history, asset organization, favorites and downloads.
-- **Inspection** — compare source garments with generated outputs.
-- **Self-hosting** — documented Docker-based deployment.
+## Try Modelify
 
-These are project goals, not claims that every feature is available today. See [the roadmap](docs/ROADMAP.md).
+Want to turn clothing photos into professional AI model photography without building your own generation stack?
 
-## Architecture direction
+**[Explore Modelify](https://modelify.fit)** — see the product, explore its capabilities, and create fashion imagery.
 
-The initial architecture is a TypeScript application with a Next.js web app, a separate background worker, PostgreSQL, Redis/BullMQ, and S3-compatible object storage. AI integrations live behind provider adapters so the UI and job system do not depend on a single vendor.
+Modelify is the commercial product. Modelify Studio provides useful open-source resources and examples that help people discover and understand it.
 
-See [Architecture](docs/ARCHITECTURE.md) for the current design decisions and [Development](docs/DEVELOPMENT.md) for the planned local workflow.
+## Project boundaries
 
-## Getting started
+Modelify Studio intentionally does **not** rebuild:
 
-The repository includes a Next.js web shell, a worker scaffold, and a committed pnpm lockfile. Install with `pnpm install --frozen-lockfile` and start the web shell with `pnpm dev`. Database, queue processing, storage, and Docker Compose are still in progress. See [Development](docs/DEVELOPMENT.md) for the current status.
+- A standalone AI image-generation engine or provider orchestration platform.
+- Modelify's hosted generation backend, queues, user accounts, or paid workspace.
+- A separate subscription, credits, or billing system.
+- A competing self-hosted clone of the Modelify product.
 
-For now, contributors can review the design documents and help shape the project:
+Where a real Modelify API or integration is publicly available, this repository may provide examples that use it. Examples must reflect documented, working interfaces; no fictional API endpoints or SDKs.
 
-- [Roadmap](docs/ROADMAP.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| docs/ | Guides, tutorials, use cases, and project documentation |
+| prompts/ | Reusable fashion and e-commerce prompt resources |
+| tools/ | Lightweight image preparation and validation utilities |
+| examples/ | Practical examples and integration demonstrations |
+| assets/ | Reference images and showcase material |
+
+Some directories may be populated gradually. Check each directory's README for current availability and usage.
+
+## Contributing
+
+Useful contributions include improving guides, adding well-documented prompts, sharing reproducible examples, improving lightweight tools, and reporting issues. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Project links
+
+- **Website:** https://modelify.fit
+- **Repository:** https://github.com/Pixmori/Modelify-Studio
+- **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
+- **Project positioning:** [docs/PRODUCT.md](docs/PRODUCT.md)
+- **Growth strategy:** [docs/GROWTH-STRATEGY.md](docs/GROWTH-STRATEGY.md)
 
 ## License
 
-Modelify Studio is released under the [Apache License 2.0](LICENSE).
-
-## Project relationship
-
-Modelify Studio is an independent open-source project. It may link to [Modelify](https://modelify.fit) as a related commercial product, but core Studio functionality is intended to work without a Modelify account or hosted Modelify service.
+Apache License 2.0. See [LICENSE](LICENSE).
