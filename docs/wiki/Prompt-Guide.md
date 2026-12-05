@@ -1,27 +1,23 @@
-# Prompt Guide
+# AI Fashion Photography Prompt Guide
 
-> **Status: General guidance.** A prompt-template editor and reusable prompt library are planned, not yet implemented.
+This guide is a general resource for writing and evaluating prompts for fashion and e-commerce imagery. It is not documentation for a separate Studio generation engine.
 
-## Start with the product objective
+## Describe the visual objective
 
-Describe the intended result in terms of:
-
+Consider:
 - Garment identity and details that should remain visible.
-- Model presentation and pose.
-- Framing and camera distance.
-- Background and lighting.
-- Intended catalog or campaign context.
+- Model presentation, pose, and framing.
+- Camera distance and composition.
+- Background, lighting, and intended catalog or campaign context.
 
-## Be explicit about garment details
+## Be specific about the garment
 
-When relevant, identify details such as silhouette, fabric texture, pattern, neckline, sleeve length, closures, seams, hem, and distinctive accessories. Avoid adding unsupported details that are not visible in the source image.
+When visible in the source, describe silhouette, fabric texture, pattern, neckline, sleeve length, closures, seams, hem, and distinctive details. Avoid inventing product attributes.
 
-## Keep the request consistent
+## Evaluate the output
 
-Avoid contradictory instructions, such as asking for both a full-body and a tight product crop in the same output. Separate materially different creative directions into separate generations.
+Review garment shape, color, pattern, construction details, anatomy, artifacts, and suitability for the intended e-commerce use. Generated images should be checked before being used as product representations.
 
-## Evaluate results
+Prompt behavior varies by image model. When publishing a prompt example, record the tool or model used and distinguish observed results from general guidance.
 
-Check garment shape, color, pattern, construction details, pose anatomy, image artifacts, and consistency with the intended e-commerce use. Do not assume generated imagery is a faithful product photograph without human review.
-
-Prompt behavior varies by model. Record the provider and model used when comparing prompt results.
+For actual image generation, explore [Modelify](https://modelify.fit).
