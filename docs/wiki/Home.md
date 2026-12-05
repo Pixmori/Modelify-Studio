@@ -1,49 +1,42 @@
-# Modelify Studio Wiki
+# Modelify Studio Resources
 
-Welcome to the Modelify Studio documentation.
+Welcome to the Modelify Studio open-source resource hub.
 
-Modelify Studio is an independent, open-source, self-hosted AI fashion photography studio for e-commerce. This wiki is the user-facing guide. It complements the engineering specifications in the repository's `docs/` directory.
-
-> **Development status:** Early development. Some pages describe planned workflows, not features that can be used today. Each page labels its status explicitly. Do not treat planned setup steps as working commands until the corresponding implementation is merged and tested.
+**Modelify.fit is the core product. This repository is its open-source discovery and developer-resource channel.** It contains practical AI fashion photography guides, prompt resources, lightweight tools, and reproducible examples that help developers, designers, and e-commerce teams explore better product visuals.
 
 ## Start here
 
-### Getting started
+- [Project positioning](../PRODUCT.md) — what Studio is and what it intentionally does not build.
+- [Growth strategy](../GROWTH-STRATEGY.md) — audience, content pillars, attribution, and measurement.
+- [Roadmap](../ROADMAP.md) — planned resources and publishing priorities.
+- [Contributing](../../CONTRIBUTING.md) — how to contribute.
 
-- [Installation](Installation) — current prerequisites and installation status.
-- [Docker Deployment](Docker-Deployment) — planned self-hosted deployment path.
-- [Configuration](Configuration) — configuration principles and current availability.
+## Resource areas
 
-### Using the Studio
+- **Guides:** fashion photography, e-commerce imagery, image preparation, and quality checks.
+- **Prompts:** reusable prompts grouped by fashion and product-photography scenarios.
+- **Tools:** small, independently useful utilities; no duplicate image-generation backend.
+- **Examples:** reproducible use cases and integrations based on verified, public interfaces.
+- **Showcases:** accurate before-and-after examples and Modelify product demonstrations.
 
-- [Generation Studio](Generation-Studio) — planned garment-to-fashion-image workflow.
-- [Model Library](Model-Library) — planned model and style selection.
-- [Workspace](Workspace) — planned asset and generation-history management.
-- [Prompt Guide](Prompt-Guide) — prompt design guidance and future template workflow.
+These areas will be populated incrementally. Do not assume a tool, integration, or feature is available unless its implementation and usage instructions are present.
 
-### Developers
+## Try Modelify
 
-- [Architecture](Architecture) — system components and generation lifecycle.
-- [AI Provider Integration](AI-Provider-Integration) — provider adapter expectations.
-- [Database and Queue](Database-and-Queue) — planned persistence and background processing.
-- [Contributing](Contributing) — how to contribute safely.
+If you want to create AI fashion model photography from clothing images, visit **[Modelify](https://modelify.fit)**.
+
+Modelify is the commercial product. Studio provides useful resources and examples; it does not replace the hosted Modelify service.
 
 ## Project links
 
-- [Source repository](https://github.com/pixmori/Modelify-Studio)
-- [README](../../README.md)
+- [Modelify website](https://modelify.fit)
+- [GitHub repository](https://github.com/Pixmori/Modelify-Studio)
+- [English README](../../README.md)
+- [简体中文 README](../../README.zh-CN.md)
+- [Project positioning](../PRODUCT.md)
+- [Growth strategy](../GROWTH-STRATEGY.md)
 - [Roadmap](../ROADMAP.md)
-- [Product definition](../PRODUCT.md)
-- [Architecture specification](../ARCHITECTURE.md)
-- [Provider integration contract](../PROVIDERS.md)
-- [Development notes](../DEVELOPMENT.md)
-- [Contributing guide](../../CONTRIBUTING.md)
-- [Security policy](../../SECURITY.md)
-
-## Language
-
-The source documentation is maintained in English first. Simplified Chinese guides may be added alongside as the content stabilizes.
 
 ## Documentation rule
 
-When a feature, command, environment variable, or deployment behavior changes, update the relevant wiki page in the same change. Clearly distinguish implemented behavior from planned design, and never document an unverified command as working.
+Describe only resources and product capabilities that have actually been published or verified. Modelify is the source of truth for current product behavior, pricing, and availability. Never document speculative API endpoints, SDKs, or setup commands as working features.
