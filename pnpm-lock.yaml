@@ -215,13 +215,6 @@ importers:
         version: 5.9.3
 
   apps/worker:
-    dependencies:
-      bullmq:
-        specifier: ^5.63.0
-        version: 5.81.6
-      ioredis:
-        specifier: ^5.8.2
-        version: 5.11.1
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
