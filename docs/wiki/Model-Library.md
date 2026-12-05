@@ -1,21 +1,15 @@
-# Model Library
+# Model Reference Resources
 
-> **Status: Planned.** A usable model library is not yet implemented.
+Modelify Studio may publish properly licensed or project-owned fashion model reference resources for educational, design, and workflow demonstration purposes.
 
-## Intended purpose
+This is a resource collection, not a duplicate of Modelify's commercial model-selection feature.
 
-The model library is planned to organize reusable fashion-model references and style directions for generation workflows.
+## Contribution requirements
 
-Potential catalog metadata includes:
+- Confirm the right to redistribute every image.
+- Include source, license, and usage restrictions.
+- Do not include private customer or generated assets without permission.
+- Provide descriptive filenames and useful metadata.
+- Explain the intended use and known limitations.
 
-- Display name and stable identifier.
-- Model reference images and permitted usage notes.
-- Presentation/style tags.
-- Supported use cases and limitations.
-- Source and license information for bundled assets.
-
-## Asset and licensing principles
-
-Only include model images and references that the project has rights to distribute or that are explicitly supplied by the installation owner. Document third-party licenses and usage restrictions. Do not assume an image can be redistributed merely because it is publicly accessible.
-
-The selection UI and catalog format will be documented after the feature design is implemented.
+No model asset should be described as available until it is actually committed with its licensing information.

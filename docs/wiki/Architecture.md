@@ -1,44 +1,35 @@
-# Architecture
+# Repository Architecture
 
-> **Status: Target design.** This page summarizes the proposed architecture; it does not imply every component is already implemented.
+> **Status: Current project direction.** Modelify Studio is a lightweight open-source content and tooling repository, not a second image-generation application.
 
-## System overview
+## Guiding principle
 
-Modelify Studio is planned as a TypeScript monorepo with a web application and a separate background worker.
+Keep the repository easy to understand, contribute to, and maintain. Modelify.fit owns the hosted generation engine, provider integrations, accounts, jobs, storage, and commercial product experience.
 
-| Component | Responsibility |
-| --- | --- |
-| Next.js web app | User interface, authentication flows, and application API |
-| PostgreSQL | User-scoped application records and asset/job metadata |
-| Redis + BullMQ | Background job dispatch and coordination |
-| Worker | Provider calls, output processing, and persistence |
-| Provider adapters | Vendor-specific API calls, capability mapping, and error normalization |
-| S3-compatible storage | Original uploads and generated images |
+## Repository components
 
-## Generation lifecycle
+| Component | Purpose | Format |
+| --- | --- | --- |
+| Guides and docs | Teach practical fashion/e-commerce image workflows | Markdown |
+| Prompt resources | Reusable prompt examples with usage notes | Markdown / text |
+| Reference assets | Owned or properly licensed visual references | Optimized images |
+| Small tools | Image preparation, metadata inspection, validation | Python / TypeScript |
+| Examples | Demonstrate verified workflows and integrations | Small standalone examples |
+| Showcase | Explain Modelify use cases with accurate examples | Static assets / Markdown |
 
-1. A signed-in user requests an upload authorization.
-2. The server validates the upload constraints.
-3. The browser uploads the garment image to configured object storage.
-4. The server verifies the object and creates an asset record.
-5. The server creates a generation record and queues a job.
-6. The worker loads the job and the user's provider configuration.
-7. The provider adapter validates model capabilities and submits the generation request.
-8. The worker retrieves and validates the result.
-9. The worker stores the output and records its metadata.
-10. The application exposes the completed result in the workspace.
+## Runtime and infrastructure
 
-## Design boundaries
+The repository does not require a database, authentication service, Redis, BullMQ, background worker, or generation backend.
 
-- The application owns user-facing generation concepts and job lifecycle.
-- Provider adapters own vendor-specific authentication, request/response formats, and error translation.
-- Binary image assets belong in object storage, not PostgreSQL.
-- Provider credentials remain server-side and are encrypted at rest when stored.
-- Every project, asset, generation, and provider configuration must be scoped to its authenticated owner.
-- Retries must account for ambiguous provider submission and billing outcomes.
+If a richer documentation or showcase site becomes useful, prefer a static site or static export. Add a dependency only when it clearly improves discovery, usability, or contribution without creating a second product to operate.
 
-## Further reading
+## Integration boundary
 
-- [Full architecture specification](../ARCHITECTURE.md)
-- [Product definition](../PRODUCT.md)
-- [Provider integration contract](../PROVIDERS.md)
+- Modelify is the source of truth for product behavior and API availability.
+- Use only officially documented and verified integration interfaces.
+- Never commit credentials, customer data, private assets, or internal service details.
+- Do not copy proprietary Modelify backend code or rebuild paid features.
+
+## Quality bar
+
+Every tool must have a narrow purpose, documented inputs and outputs, installation instructions, examples, and appropriate tests. Prefer small, complete contributions over broad unfinished frameworks.

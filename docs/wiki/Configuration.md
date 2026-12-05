@@ -1,37 +1,20 @@
-# Configuration
+# Repository Configuration
 
-> **Status: Design guidance.** The full application configuration system and environment variable reference have not yet been implemented. This page intentionally does not invent variable names or default secrets.
+Modelify Studio is a content and lightweight tooling repository, not a self-hosted generation application.
 
-## Configuration principles
+There is no Studio-wide database, queue, provider credential, or image-generation backend to configure.
 
-Modelify Studio is designed to be self-hosted. Each installation should control its own:
+## For documentation and resources
 
-- Application URL and runtime settings.
-- Authentication and session secrets.
-- PostgreSQL connection.
-- Redis connection.
-- S3-compatible object storage endpoint, bucket, region, and credentials.
-- AI provider selection, model, and credentials.
-- Upload limits, job timeouts, and worker concurrency.
-- Logging and health-check behavior.
+Follow the instructions included with each resource or tool. Each tool should document its own prerequisites, configuration, inputs, and outputs.
 
-The exact variable names, defaults, validation rules, and required/optional status must be documented from the implementation once those modules land.
+## For Modelify
 
-## Secret handling
+Use the current official [Modelify website](https://modelify.fit) for product setup, account configuration, supported features, and pricing. Do not infer environment variables or deployment settings from the former standalone Studio architecture plans.
 
+## Security
+
+- Never commit API keys, passwords, customer information, or private assets.
 - Keep local environment files out of Git.
-- Never use a `NEXT_PUBLIC_` variable for a provider secret or encryption key.
-- Use strong, unique secrets per installation.
-- Restrict access to environment files and deployment secret stores.
-- Redact authorization headers, API keys, signed URLs, and sensitive request data from logs.
-- Rotate credentials after suspected exposure.
-
-## AI provider credentials
-
-Provider keys must be used server-side by the web backend or worker. They must never be returned to the browser. A provider should only be described as supported after its adapter and contract tests are implemented.
-
-See [AI Provider Integration](../PROVIDERS.md).
-
-## Configuration reference
-
-A complete reference will be added after the application configuration schema is implemented. Until then, consult the source code and do not assume undocumented environment variables exist.
+- Do not include credentials in screenshots, logs, examples, or issue reports.
+- Follow each tool's security notes before running it.

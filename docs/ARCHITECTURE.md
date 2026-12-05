@@ -1,71 +1,42 @@
-# Architecture
+# Project Architecture
 
 ## Status
 
-This document records the initial target architecture. It is a design baseline, not a statement that the services have already been implemented.
+This document describes Modelify Studio as a lightweight open-source content and tooling project. It is not a design for a second AI image-generation SaaS.
 
-## Goals
+## Guiding principle
 
-- Run independently; no runtime dependency on modelify.fit.
-- Keep the web application and long-running generation worker separate.
-- Hide vendor-specific request and response formats behind provider adapters.
-- Keep provider credentials on the server and encrypted at rest.
-- Store binary assets in S3-compatible object storage, not PostgreSQL.
-- Make generation jobs observable, retryable and idempotent.
-- Enforce user ownership at every data-access boundary.
+Keep the repository simple. Store reusable public resources and small tools here. Modelify.fit remains responsible for hosted image generation, provider integrations, user accounts, job orchestration, storage, and commercial product workflows.
 
-## Proposed components
+## Repository layers
 
-| Component | Responsibility |
-| --- | --- |
-| Next.js web app | UI, authentication flows and application API |
-| PostgreSQL | Users, sessions, provider configuration metadata, projects, jobs and asset metadata |
-| Redis + BullMQ | Background job dispatch and coordination |
-| Worker | Provider calls, polling, output processing and storage |
-| Provider adapters | Vendor-specific image generation and capability mapping |
-| S3-compatible storage | Original uploads and generated assets |
-| Sharp | Server-side image metadata and transformations |
+| Layer | Responsibility | Preferred implementation |
+| --- | --- | --- |
+| Documentation | Guides, tutorials, use cases, project information | Markdown |
+| Prompt resources | Reusable prompts with examples and usage notes | Markdown / text / JSON |
+| Reference assets | Properly licensed or owned images and examples | Optimized image assets |
+| Lightweight tools | Image preparation, metadata inspection, validation | Python or TypeScript, chosen per tool |
+| Integration examples | Reproducible examples using documented Modelify interfaces | Small isolated examples |
+| Showcase | Product screenshots, before/after examples, visual explainers | Static assets and Markdown |
 
-## Generation lifecycle
+## Optional showcase website
 
-1. The authenticated user requests an upload authorization.
-2. The server validates file constraints and issues a short-lived upload authorization.
-3. The browser uploads directly to configured object storage.
-4. The server verifies the uploaded object and creates an asset record.
-5. The server creates a generation record and enqueues a job.
-6. The worker loads the job and the user's provider configuration.
-7. The selected adapter validates capabilities and sends the generation request.
-8. The worker retrieves the output, validates it, and stores it in object storage.
-9. The worker records output metadata and marks the job complete.
-10. The client receives status updates through polling or a later real-time transport.
+A website is optional, not a required product runtime. If the repository needs a richer gallery or documentation experience, prefer a static site or static export that can be deployed cheaply and maintained with minimal effort.
 
-## Provider adapter principles
+Do not introduce a database, authentication system, queue, background worker, or server-side generation backend solely for the Studio repository.
 
-- A provider adapter owns vendor-specific authentication, request construction, response parsing and error translation.
-- The application owns user-facing generation concepts and job lifecycle.
-- Capabilities must be explicit: input image count, supported MIME types, aspect ratios, output sizes, editing support, async behavior and cancellation support.
-- Unsupported options must be rejected or omitted; never silently claim a provider supports them.
-- Provider credentials must never be sent to the browser or written to logs.
-- Provider endpoints must be validated to prevent server-side request forgery when custom endpoints are supported.
-- Retries must account for whether a request may already have been billed. Use idempotency keys when the provider supports them.
+## Relationship to Modelify
 
-## Security boundaries
+- Modelify is the source of truth for product functionality and API availability.
+- Studio may link to Modelify and demonstrate verified workflows.
+- Studio examples must use only documented, publicly available integration points.
+- Do not copy proprietary Modelify backend code or rebuild its commercial features here.
+- Keep product-specific secrets, customer data, and private assets out of this repository.
 
-- Every project, asset, generation and provider configuration is scoped to an authenticated owner.
-- Object storage keys are generated by the server and are not accepted as arbitrary filesystem paths.
-- Uploads are limited by size, MIME type and decoded image validation.
-- Signed URLs are short-lived and scoped to one operation.
-- Encryption keys are supplied outside the database and source repository.
-- Secrets are redacted from application logs and error reports.
+## Tool quality requirements
 
-## Deployment shape
+Every tool should have a narrow purpose, clear inputs and outputs, installation instructions, examples, and tests appropriate to its scope. A tool should be added only when it offers standalone value and supports the project's audience or acquisition goals.
 
-The initial self-hosting target is Docker Compose with separate web and worker services plus PostgreSQL, Redis and an S3-compatible storage service. Production deployments may use managed equivalents. The final Compose file and operational requirements will be documented after services are implemented and tested.
+## Maintenance
 
-## Architectural non-goals for the first release
-
-- Kubernetes-first deployment.
-- Microservice-per-domain architecture.
-- A proprietary hosted account requirement.
-- A custom image-generation model.
-- Billing, credits or multi-tenant SaaS administration.
+Prefer static content and small dependency footprints. Avoid adding infrastructure that creates recurring operational work without a clear acquisition or community benefit.

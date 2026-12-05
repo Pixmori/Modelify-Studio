@@ -1,26 +1,9 @@
 # Database and Queue
 
-> **Status: Planned architecture.** PostgreSQL schema, migrations, Redis integration, and BullMQ consumers have not yet been implemented.
+> **Out of scope for Modelify Studio.**
 
-## Planned persistence
+Modelify Studio is a lightweight open-source resource and tooling repository. It does not operate a standalone application database, Redis queue, BullMQ worker, or image-generation backend.
 
-PostgreSQL is intended to store application records and metadata, including users, provider configuration metadata, projects, assets, and generation jobs. Image binaries belong in S3-compatible object storage.
+Those production capabilities belong to the Modelify core product and should not be duplicated here.
 
-## Planned background processing
-
-Redis and BullMQ are intended to dispatch long-running generation work to a separate worker process. The web request should create a durable generation record and enqueue work rather than hold an HTTP request open for the entire provider operation.
-
-## Job lifecycle requirements
-
-The implementation should define explicit states, for example queued, processing, succeeded, failed, and cancelled where supported. The exact state machine must be taken from the implemented schema and worker code, not assumed from this outline.
-
-## Reliability requirements
-
-- Validate job ownership before processing.
-- Use bounded concurrency and provider-aware rate limits.
-- Persist enough state to recover after worker restarts.
-- Classify retryable and non-retryable errors.
-- Avoid duplicate billable submissions after ambiguous timeouts.
-- Make job transitions observable and testable.
-
-The schema and operational runbook will be added after the database and queue milestone lands.
+For current product information, visit [Modelify](https://modelify.fit). For this repository's scope, see [Project Positioning](../PRODUCT.md).

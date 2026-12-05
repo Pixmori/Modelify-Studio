@@ -1,45 +1,66 @@
 # Modelify Studio
 
-**面向电商场景的开源 AI 时尚摄影工作室。**
+**面向 AI 时尚摄影与电商视觉创作的开源资源、工具和实用案例。**
 
-Modelify Studio 计划提供一个可独立部署的工作空间，通过可配置的 AI 图片生成服务，将服装商品图转化为模特展示图。
+Modelify Studio 是围绕 [Modelify](https://modelify.fit) 建立的开源增长与开发者资源项目。我们通过可复用资源、实用教程、轻量工具和真实案例，帮助开发者、设计师和电商团队探索 AI 时尚摄影。
 
-> **项目状态：早期开发。** 本仓库正在从空仓库重建。当前优先建立项目基础和可靠的端到端图片生成链路。文档中的路线图是计划，不代表功能已经实现。
+> **重要说明：** Modelify.fit 才是核心产品。Modelify Studio 不是第二套 AI 生图 SaaS，也不会重新开发 Modelify 已有的在线生图引擎、模特库、任务基础设施或付费产品功能。
 
-## 项目目标
+[English](README.md) · [资源与文档](docs/) · [项目路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md)
 
-- 通过 Docker Compose 独立部署，不依赖 Modelify.fit。
-- 由部署者配置自己的 AI Provider 凭证。
-- 上传、管理原始服装图片和生成图片。
-- 通过服务端 Provider Adapter 调用 AI 图片生成服务。
-- 管理异步生成任务，并支持故障恢复。
-- 保护用户数据和 Provider 密钥。
+## 这里有什么？
 
-## 计划功能
+- **时尚摄影资源：** 面向服装和电商视觉的实用指南、参考素材和质量检查清单。
+- **Prompt 提示词集合：** 按时尚摄影和商品摄影场景整理的可复用提示词示例。
+- **轻量开发工具：** 图片预处理、质量检查等辅助工具，不重复建设 Modelify 的生图引擎。
+- **应用案例与工作流：** 电商场景的实践示例，包括在能力真实可用时提供 Shopify 相关示例。
+- **效果展示：** 通过前后对比案例解释 AI 时尚摄影的使用场景和效果。
 
-- **Generation Studio：** 上传服装、选择模特、设置生成参数并查看结果。
-- **Provider 集成：** 通过统一适配层接入成熟图片生成服务，首批评估 OpenAI 和 Google Gemini。
-- **后台任务：** 任务排队、状态跟踪、重试和幂等处理。
-- **Workspace：** 生成历史、图片管理、收藏和下载。
-- **Inspection：** 对比原始服装与生成结果。
-- **自部署：** 提供 Docker 部署和运维文档。
+内容会逐步增加。只有当资源文件和使用说明实际提交后，才会标记为可用。
 
-## 技术方向
+## 体验 Modelify
 
-计划采用 TypeScript、Next.js、独立 Worker、PostgreSQL、Redis/BullMQ 和 S3 兼容对象存储。AI 服务通过 Provider Adapter 隔离，避免界面和任务系统绑定单一厂商。
+希望无需自己搭建生图系统，就能把服装图片转化为专业 AI 模特展示图？
 
-- [项目路线图](docs/ROADMAP.md)
-- [架构设计](docs/ARCHITECTURE.md)
-- [开发说明](docs/DEVELOPMENT.md)
-- [贡献指南](CONTRIBUTING.md)
-- [安全策略](SECURITY.md)
+**[访问 Modelify](https://modelify.fit)**，了解产品能力并开始创作。
 
-仓库已提交 pnpm 锁文件。使用 Node.js 24，执行 `pnpm install --frozen-lockfile` 和 `pnpm dev` 可启动网页框架。数据库、队列处理和生成功能仍在开发中。
+Modelify 是商业产品；Modelify Studio 提供有实际价值的开源资源和案例，帮助用户发现、理解并使用 Modelify。
+
+## 项目边界
+
+Modelify Studio 刻意不重复开发：
+
+- 独立 AI 图片生成引擎或 Provider 编排平台。
+- Modelify 的托管生图后端、任务队列、用户系统和付费工作空间。
+- 独立订阅、积分或计费系统。
+- 与 Modelify 竞争的自托管产品克隆。
+
+如果 Modelify 提供了真实、公开可用的 API 或集成能力，本仓库可以提供对应示例。所有示例必须基于已公开且可验证的接口，不虚构 API 地址或 SDK。
+
+## 仓库结构
+
+| 目录 | 内容 |
+| --- | --- |
+| docs/ | 教程、应用案例和项目文档 |
+| prompts/ | 时尚摄影和电商摄影提示词资源 |
+| tools/ | 轻量图片预处理和质量检查工具 |
+| examples/ | 实际使用案例和集成示例 |
+| assets/ | 参考图片和效果展示素材 |
+
+部分目录会逐步完善，请查看各目录中的 README 了解当前可用内容。
+
+## 参与贡献
+
+欢迎完善教程、提交高质量提示词、分享可复现案例、改进轻量工具和反馈问题。请阅读 [贡献指南](CONTRIBUTING.md)。
+
+## 项目链接
+
+- **官方网站：** https://modelify.fit
+- **GitHub：** https://github.com/Pixmori/Modelify-Studio
+- **路线图：** [docs/ROADMAP.md](docs/ROADMAP.md)
+- **项目定位：** [docs/PRODUCT.md](docs/PRODUCT.md)
+- **增长策略：** [docs/GROWTH-STRATEGY.md](docs/GROWTH-STRATEGY.md)
 
 ## 许可证
 
-采用 [Apache License 2.0](LICENSE)。
-
-## 与 Modelify 的关系
-
-Modelify Studio 是独立开源项目。它可以介绍相关商业产品 [Modelify](https://modelify.fit)，但核心功能不应依赖 Modelify 账号或托管服务。
+Apache License 2.0，详见 [LICENSE](LICENSE)。
