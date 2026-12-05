@@ -61,6 +61,7 @@ jobs:
           EOF
           chmod 700 "$RUNNER_TEMP/git-askpass.sh"
 
+      # Preserve remote-only refs on Gitee: it currently rejects pruning its configured default branch.
       - name: Push branches and tags to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
@@ -68,7 +69,7 @@ jobs:
           GIT_ASKPASS_HOST: gitee.com
           GIT_TERMINAL_PROMPT: "0"
         run: |
-          git -C mirror.git push --force --prune \
+          git -C mirror.git push --force \
             https://gitee.com/waiting/modelify-studio.git \
             '+refs/heads/*:refs/heads/*' \
             '+refs/tags/*:refs/tags/*'
