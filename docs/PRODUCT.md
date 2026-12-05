@@ -1,80 +1,70 @@
-# Product Definition
+# Product Positioning
 
 ## Summary
 
-Modelify Studio is an independent, self-hostable AI fashion photography workspace for e-commerce. It helps a user provide garment imagery, choose a fashion-model direction, configure image-generation options, and manage resulting assets.
+Modelify Studio is the open-source growth, resource, and developer-content project for [Modelify](https://modelify.fit).
 
-A running installation must not require a Modelify.fit account, API, database, or hosted service.
+It attracts relevant developers, designers, and e-commerce operators through genuinely useful open-source resources: guides, prompts, reference material, lightweight utilities, and reproducible examples related to AI fashion photography and e-commerce visuals.
 
-## Target users
+**Modelify.fit is the product. Modelify Studio is a discovery and acquisition channel for that product.**
 
-- Independent e-commerce merchants who need product imagery.
-- Fashion teams and creative studios producing catalog assets.
-- Developers who want to self-host or extend an AI fashion image workflow.
+## Goals
 
-## Product principles
+1. Earn relevant GitHub discovery through useful, searchable, reusable resources.
+2. Help visitors understand AI fashion photography and practical e-commerce use cases.
+3. Demonstrate Modelify's value with accurate examples and product showcases.
+4. Direct interested visitors to Modelify.fit with clear, contextual calls to action.
+5. Measure whether GitHub discovery leads to qualified website visits, registrations, activation, and paid customers.
 
-1. **Independent by default:** no dependency on Modelify's commercial infrastructure.
-2. **Provider-neutral:** AI vendors are accessed through server-side adapters.
-3. **Self-hostable:** deployment and configuration are documented and reproducible.
-4. **User-owned data:** source images, outputs, and credentials belong to the installation's users.
-5. **Honest capability reporting:** UI controls reflect the selected provider/model capabilities.
-6. **Reliable jobs:** generation is asynchronous, observable, recoverable, and safe against accidental duplicate submissions.
+## Target audience
 
-## MVP scope
+- Developers building tools or workflows for fashion and e-commerce.
+- Designers and creative teams exploring AI fashion photography.
+- Shopify and other e-commerce merchants looking to improve product visuals.
+- Technical founders researching AI-assisted product photography.
 
-### Included
+## What this project contains
 
-- User authentication and account isolation.
-- Initial setup flow for storage and AI provider configuration.
-- Garment image upload and asset records.
-- Fashion model/style selection using a curated built-in catalog.
-- Prompt assembly and generation settings.
-- Provider adapter interface with capability discovery.
-- At least one real image-generation integration and a mock provider for development.
-- Background generation jobs with progress/status, failure handling, and retry policy.
-- Generated-image storage and workspace history.
-- Download of generated assets.
-- Docker Compose deployment for a single-host installation.
+- Open-source prompt collections and photography guides.
+- Fashion and e-commerce visual reference resources.
+- Lightweight image preparation and validation tools.
+- Reproducible examples and integration guides based on real, documented interfaces.
+- Before-and-after showcases and use-case documentation.
+- Product information and links to Modelify.
 
-### Explicitly out of MVP
+## Explicit non-goals
 
-- Hosted multi-tenant SaaS billing or credits.
-- Public community prompt marketplace.
-- Kubernetes deployment.
-- Multi-region or horizontally distributed orchestration.
-- Full campaign automation and complex visual workflow editor.
-- Guaranteed garment identity preservation. Results depend on the selected model and input images; this is a quality goal to evaluate, not a promise.
+Modelify Studio will not independently build or maintain:
+- An AI image-generation engine.
+- A provider aggregation or orchestration platform.
+- Modelify's hosted worker, queue, storage, account, or generation infrastructure.
+- A duplicate model library or commercial workspace.
+- Subscription, credits, billing, or a competing hosted product.
 
-## Primary user journey
+These capabilities belong to Modelify's core product. Studio may document or demonstrate them, but should not recreate them.
 
-1. An administrator starts the application and completes initial setup.
-2. The administrator configures an AI provider and object storage.
-3. A user signs in and uploads a garment image.
-4. The user chooses a model/style and supported generation options.
-5. The application validates the request against provider capabilities.
-6. A generation job is queued and processed by a worker.
-7. The result is stored as an asset and associated with the generation.
-8. The user reviews, compares, and downloads the output.
+## Success metrics
 
-## MVP acceptance criteria
+Measure the project as an acquisition channel, not as a standalone SaaS:
+- GitHub repository visitors and traffic sources.
+- README and documentation engagement.
+- Stars, forks, issues, and meaningful contributions.
+- Click-throughs from GitHub to Modelify.
+- Modelify sessions attributed to GitHub.
+- Registration and first-generation activation from GitHub traffic.
+- Paid conversion and revenue attribution where analytics and consent permit.
 
-- A clean installation can be started using the documented deployment path.
-- A user can authenticate and only access their own private records.
-- A provider can be configured without exposing credentials to the browser.
-- A garment image can be uploaded to configured storage.
-- A generation request can be queued, processed, and represented by durable job state.
-- A successful output is persisted and displayed in the workspace.
-- Provider failures are visible and do not leave jobs stuck indefinitely.
-- The mock provider supports UI and job-flow development without paid API usage.
-- Automated tests cover authorization boundaries and the critical generation lifecycle.
+Stars and forks are supporting signals, not the final business outcome.
 
-## Non-functional requirements
+## Content principles
 
-- Secrets must never be committed or returned to client-side code.
-- Uploads must be validated by type and size; file names are not trusted.
-- Provider requests need bounded timeouts and classified errors.
-- Job processing must be idempotent where practical.
-- Storage object keys must be distinct from expiring signed URLs.
-- Database migrations must be versioned and repeatable.
-- The application must expose health checks for web, worker, database, and queue dependencies.
+- Publish something useful independently of the product promotion.
+- Keep Modelify calls to action clear, relevant, and non-spammy.
+- Never claim a tool, integration, API, or feature exists before it is implemented and verified.
+- Prefer small, finished, reusable resources over large unfinished software projects.
+- Keep commercial product implementation in the Modelify repository, not duplicated here.
+- Maintain English-first content, with Simplified Chinese where it materially helps the audience.
+
+## Relationship to Modelify
+
+Modelify is the commercial service and source of truth for product capabilities, pricing, account flows, and generation behavior. Any Studio documentation describing Modelify must link to current official product information and avoid promises that are not supported by the live product.
