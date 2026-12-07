@@ -8,6 +8,16 @@ Modelify Studio is the open-source growth and developer-resource project around 
 
 [简体中文](README.zh-CN.md) · [Resources](docs/) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
+## Start here: one T-shirt, one catalog draft
+
+| Synthetic flat-lay reference | AI-generated on-model draft |
+| :---: | :---: |
+| <img src="examples/striped-tee-catalog/garment-reference.png" width="230" alt="Navy flat-lay T-shirt illustration with three orange stripes and an M7 patch" /> | <img src="examples/striped-tee-catalog/on-model-draft.jpg" width="230" alt="AI-generated model wearing a navy T-shirt with three orange stripes and an M7 patch" /> |
+
+The draft kept the three stripes and M7 patch, but the stripes came out wider and darker, and the sleeves looked tighter. Use it as a catalog draft, not as evidence of exact product fit.
+
+**[Get the images, copyable prompt, and QA checklist](examples/striped-tee-catalog/README.md)** · [Browse all four prompt recipes](prompts/README.md)
+
 ## What you'll find here
 
 - **Fashion photography resources** — practical guides, visual references, and quality checklists for fashion and e-commerce imagery.
