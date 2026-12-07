@@ -8,6 +8,16 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 [English](README.md) · [资源与文档](docs/) · [项目路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md)
 
+## 先看案例：一件条纹 T 恤变成模特商品图初稿
+
+| 合成平铺参考图 | AI 生成的上身初稿 |
+| :---: | :---: |
+| <img src="examples/striped-tee-catalog/garment-reference.png" width="230" alt="深蓝底、三条橙色横纹和 M7 胸标的 T 恤平铺示意图" /> | <img src="examples/striped-tee-catalog/on-model-draft.jpg" width="230" alt="AI 模特身穿带有三条橙色横纹和 M7 胸标的深蓝 T 恤" /> |
+
+三条纹和 M7 胸标保留了，但横纹偏宽、颜色偏深，袖子也更贴。适合作为商品图初稿，不代表准确还原实物版型。
+
+**[获取原图、可复制提示词和质检清单](examples/striped-tee-catalog/README.md)** · [查看 4 套提示词](prompts/README.md)
+
 ## 这里有什么？
 
 - **时尚摄影资源：** 面向服装和电商视觉的实用指南、参考素材和质量检查清单。
