@@ -23,13 +23,13 @@ These areas will be populated incrementally. Do not assume a tool, integration, 
 
 ## Try Modelify
 
-If you want to create AI fashion model photography from clothing images, visit **[Modelify](https://modelify.fit)**.
+If you want to create AI fashion model photography from clothing images, visit **[Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)**.
 
 Modelify is the commercial product. Studio provides useful resources and examples; it does not replace the hosted Modelify service.
 
 ## Project links
 
-- [Modelify website](https://modelify.fit)
+- [Modelify website](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)
 - [GitHub repository](https://github.com/Pixmori/Modelify-Studio)
 - [English README](../../README.md)
 - [简体中文 README](../../README.zh-CN.md)

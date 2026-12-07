@@ -2,7 +2,7 @@
 
 **Open-source resources, tools, and practical examples for AI fashion photography and e-commerce visuals.**
 
-Modelify Studio is the open-source growth and developer-resource project around [Modelify](https://modelify.fit). It helps developers, designers, and e-commerce teams explore AI-powered fashion photography through reusable resources, practical guides, lightweight tools, and real-world examples.
+Modelify Studio is the open-source growth and developer-resource project around [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio). It helps developers, designers, and e-commerce teams explore AI-powered fashion photography through reusable resources, practical guides, lightweight tools, and real-world examples.
 
 > **Important:** Modelify.fit is the core product. Modelify Studio is not a second image-generation SaaS and does not aim to rebuild Modelify's hosted generation engine, model library, job infrastructure, or paid product features.
 
@@ -22,7 +22,7 @@ Content and tools are added incrementally. A resource is only marked available w
 
 Want to turn clothing photos into professional AI model photography without building your own generation stack?
 
-**[Explore Modelify](https://modelify.fit)** — see the product, explore its capabilities, and create fashion imagery.
+**[Explore Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)** — see the product, explore its capabilities, and create fashion imagery.
 
 Modelify is the commercial product. Modelify Studio provides useful open-source resources and examples that help people discover and understand it.
 
@@ -55,7 +55,7 @@ Useful contributions include improving guides, adding well-documented prompts, s
 
 ## Project links
 
-- **Website:** https://modelify.fit
+- **Website:** [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)
 - **Repository:** https://github.com/Pixmori/Modelify-Studio
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Project positioning:** [docs/PRODUCT.md](docs/PRODUCT.md)

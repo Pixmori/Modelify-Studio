@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     default: "Modelify Studio",
     template: "%s | Modelify Studio",
   },
-  description: "An open-source AI fashion photography studio for e-commerce.",
+  description: "Open-source prompts, guides, and examples for AI fashion photography and e-commerce visuals.",
   icons: { icon: "/icon.webp", apple: "/icon.webp" },
 };
 
