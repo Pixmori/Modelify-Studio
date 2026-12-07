@@ -1,21 +1,30 @@
-const modules = [
+const repositoryUrl = "https://github.com/Pixmori/Modelify-Studio";
+const modelifyUrl = "https://modelify.fit/?utm_source=modelify_studio&utm_medium=referral&utm_campaign=modelify_studio";
+
+const resources = [
   {
     number: "01",
-    title: "Generation Studio",
-    description: "Upload a garment image, choose a model direction, and prepare an image generation.",
-    status: "In development",
+    title: "Prompt library",
+    description: "Reusable prompts for on-model catalog photos, lifestyle shots, garment details, and ghost mannequin references.",
+    status: "Available",
+    href: `${repositoryUrl}/tree/main/prompts`,
+    action: "Browse prompts",
   },
   {
     number: "02",
-    title: "Provider connections",
-    description: "Connect supported image-generation providers using server-side credentials.",
-    status: "Planned",
+    title: "Guides and examples",
+    description: "Explore the resource index for fashion photography workflows and guidance on evaluating generated images.",
+    status: "Resource index",
+    href: `${repositoryUrl}/blob/main/docs/wiki/Home.md`,
+    action: "View the resource index",
   },
   {
     number: "03",
-    title: "Workspace",
-    description: "Keep source images, generated outputs, and generation history organized.",
+    title: "Lightweight image tools",
+    description: "The roadmap covers small utilities for preparing and checking e-commerce images.",
     status: "Planned",
+    href: `${repositoryUrl}/blob/main/docs/ROADMAP.md`,
+    action: "View the roadmap",
   },
 ];
 
@@ -27,48 +36,49 @@ export default function Home() {
           <img className="brand-mark" src="/icon.webp" alt="" width="34" height="34" />
           <span>MODELIFY <span className="brand-light">STUDIO</span></span>
         </a>
-        <span className="topbar-label">OPEN SOURCE · SELF-HOSTED</span>
+        <span className="topbar-label">OPEN-SOURCE RESOURCES</span>
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="status-dot" /> EARLY DEVELOPMENT</div>
-        <h1>Fashion imagery,<br /><span>made with AI.</span></h1>
+        <div className="eyebrow"><span className="status-dot" /> MODELIFY STUDIO</div>
+        <h1>AI fashion photography<br /><span>resources.</span></h1>
         <p className="intro">
-          An open-source studio for creating fashion-model photography from garment images.
-          Bring your own AI provider, run it on your infrastructure, and keep control of
-          your creative workflow.
+          Explore open-source prompts, guides, and examples for creating better fashion and
+          e-commerce visuals. Studio is a resource hub. Modelify is the hosted product for
+          turning garment photos into on-model images.
         </p>
         <div className="hero-actions">
-          <a className="primary-link" href="https://github.com/pixmori/Modelify-Studio">
-            Explore on GitHub <span aria-hidden="true">↗</span>
+          <a className="primary-link" href={`${repositoryUrl}/tree/main/prompts`}>
+            Explore the prompt library <span aria-hidden="true">↗</span>
           </a>
-          <a className="secondary-link" href="https://github.com/pixmori/Modelify-Studio/blob/main/docs/ROADMAP.md">
-            View roadmap
+          <a className="secondary-link" href={modelifyUrl}>
+            Try Modelify <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div className="hero-note">
-          <span>INDEPENDENT BY DESIGN</span>
-          <span>No Modelify.fit account required</span>
+          <span>APACHE-2.0</span>
+          <span>No account needed to browse the resources</span>
         </div>
       </section>
 
       <section className="modules" aria-labelledby="modules-title">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">THE WORKSPACE</div>
-            <h2 id="modules-title">A focused foundation.</h2>
+            <div className="eyebrow">RESOURCE HUB</div>
+            <h2 id="modules-title">Find a starting point.</h2>
           </div>
-          <p>Built in public, one reliable workflow at a time.</p>
+          <p>Start with what is published, or see what is planned next.</p>
         </div>
         <div className="module-grid">
-          {modules.map((module) => (
-            <article className="module-card" key={module.number}>
+          {resources.map((resource) => (
+            <article className="module-card" key={resource.number}>
               <div className="module-meta">
-                <span>{module.number}</span>
-                <span className="module-status">{module.status}</span>
+                <span>{resource.number}</span>
+                <span className="module-status">{resource.status}</span>
               </div>
-              <h3>{module.title}</h3>
-              <p>{module.description}</p>
+              <h3>{resource.title}</h3>
+              <p>{resource.description}</p>
+              <p><a href={resource.href}>{resource.action} <span aria-hidden="true">↗</span></a></p>
             </article>
           ))}
         </div>
@@ -76,7 +86,7 @@ export default function Home() {
 
       <footer className="footer">
         <span>MODELIFY STUDIO · APACHE-2.0</span>
-        <span>Built for independent creators and developers.</span>
+        <a href={repositoryUrl}>Source on GitHub</a>
       </footer>
     </main>
   );

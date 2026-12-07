@@ -2,7 +2,7 @@
 
 **面向 AI 时尚摄影与电商视觉创作的开源资源、工具和实用案例。**
 
-Modelify Studio 是围绕 [Modelify](https://modelify.fit) 建立的开源增长与开发者资源项目。我们通过可复用资源、实用教程、轻量工具和真实案例，帮助开发者、设计师和电商团队探索 AI 时尚摄影。
+Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio) 建立的开源增长与开发者资源项目。我们通过可复用资源、实用教程、轻量工具和真实案例，帮助开发者、设计师和电商团队探索 AI 时尚摄影。
 
 > **重要说明：** Modelify.fit 才是核心产品。Modelify Studio 不是第二套 AI 生图 SaaS，也不会重新开发 Modelify 已有的在线生图引擎、模特库、任务基础设施或付费产品功能。
 
@@ -22,7 +22,7 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit) 建立的开源增长
 
 希望无需自己搭建生图系统，就能把服装图片转化为专业 AI 模特展示图？
 
-**[访问 Modelify](https://modelify.fit)**，了解产品能力并开始创作。
+**[访问 Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)**，了解产品能力并开始创作。
 
 Modelify 是商业产品；Modelify Studio 提供有实际价值的开源资源和案例，帮助用户发现、理解并使用 Modelify。
 
@@ -55,7 +55,7 @@ Modelify Studio 刻意不重复开发：
 
 ## 项目链接
 
-- **官方网站：** https://modelify.fit
+- **官方网站：** [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)
 - **GitHub：** https://github.com/Pixmori/Modelify-Studio
 - **路线图：** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **项目定位：** [docs/PRODUCT.md](docs/PRODUCT.md)

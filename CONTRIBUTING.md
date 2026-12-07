@@ -2,11 +2,11 @@
 
 Thanks for your interest in Modelify Studio.
 
-The project is in early development. Design discussions, bug reports and focused pull requests are welcome.
+Modelify Studio is the Apache-2.0 resource hub for [Modelify](https://modelify.fit). We welcome practical guides, reusable prompts, reproducible examples, and lightweight image tools. Studio does not maintain a separate hosted or self-hosted generation product.
 
 ## Before starting
 
-- Read the architecture and roadmap documents.
+- Read the [project positioning](docs/PRODUCT.md) and [roadmap](docs/ROADMAP.md).
 - Search existing issues before opening a duplicate.
 - For substantial changes, open an issue first to agree on scope.
 - Do not submit credentials, private user images or other sensitive data.
@@ -17,18 +17,11 @@ The project is in early development. Design discussions, bug reports and focused
 - Include tests for behavior changes.
 - Update documentation and the changelog when appropriate.
 - Run the checks available in the repository before requesting review.
-- Do not claim provider capabilities without verifying the provider's current API documentation.
+- Describe only published resources and verified public interfaces.
 
-## Provider integrations
+## Examples and tools
 
-A provider integration should include:
-- Capability declarations.
-- Request and response validation.
-- Normalized error mapping.
-- Timeout and retry behavior.
-- Secret redaction.
-- Tests using mocked provider responses.
-- Documentation of API requirements and known limitations.
+Include prerequisites, steps to reproduce, expected output, and any observed limitations. For integration examples, link to the documented public interface and state what you tested. Do not add provider orchestration or recreate Modelify’s hosted generation workflow.
 
 ## License
 
