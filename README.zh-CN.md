@@ -8,7 +8,7 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 [English](README.md) · [资源与文档](docs/) · [项目路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md)
 
-## 先看案例：服装原图到模特商品图实测对比
+## 先看案例：服装图像案例与保真质检
 
 ### 1. 驼色双排扣羊毛大衣（Modelify.fit 实测案例）
 
