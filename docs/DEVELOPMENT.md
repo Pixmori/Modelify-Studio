@@ -31,4 +31,4 @@ For a tool under tools/, follow that tool's own README for prerequisites and com
 
 ## Contribution priority
 
-Prefer work that is useful on its own, relevant to fashion/e-commerce audiences, and naturally helps people discover Modelify. See [Growth Strategy](GROWTH-STRATEGY.md) and [Roadmap](ROADMAP.md).
+Prefer work that is useful on its own, relevant to fashion/e-commerce audiences, and naturally helps people discover Modelify. See [Roadmap](ROADMAP.md).

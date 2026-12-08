@@ -1,51 +1,57 @@
-# Roadmap
+# 90-Day Roadmap
 
-Modelify Studio is an open-source discovery and acquisition channel for Modelify, not a second SaaS product. This roadmap prioritizes useful public resources, developer discovery, and measurable referrals to [Modelify](https://modelify.fit).
+Modelify Studio is an open-source garment-photography workflow and resource library around [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=roadmap).
 
-## Phase 1 — Repository repositioning
+Our primary goal over the next 90 days is **measurable user activation** — specifically, how many merchants, designers, and developers discover a workflow here and complete their **first successful generation** on Modelify.fit — while building genuinely useful open-source tools and references that earn organic GitHub Stars.
 
-- [x] Confirm Modelify as the core commercial product and Studio as its GitHub growth channel.
-- [x] Rewrite English and Simplified Chinese README.
-- [x] Replace standalone SaaS product and architecture plans.
-- [x] Update Wiki navigation and remove obsolete self-hosting/generation instructions.
-- [ ] Update repository description and topics in GitHub settings.
-- [x] Add clear, contextual Modelify links and attribution guidance.
-- [x] Add a GitHub-to-Modelify measurement plan.
-- [x] Establish resource directories for prompts, tools, examples, and showcase assets.
+## Completed foundation
 
-## Phase 2 — Useful open-source resources
+- [x] Confirm Modelify.fit as the hosted commercial product and Studio as its open-source workflow & resource hub.
+- [x] Publish bilingual `README.md` / `README.zh-CN.md`, `CONTRIBUTING.md`, `SECURITY.md`, and `CODE_OF_CONDUCT.md`.
+- [x] Publish initial curated prompt recipes (`prompts/fashion/`: on-model catalog, ghost mannequin, lifestyle, product detail).
+- [x] Publish the first illustrative flat-lay-to-on-model draft case with fidelity QA checklist (`examples/striped-tee-catalog/`).
+- [x] Remove legacy non-essential worker scaffold and unify `utm_content` attribution across README, Wiki, examples, and GitHub Pages.
 
-- [ ] Publish a curated AI fashion photography prompt collection.
-- [ ] Publish e-commerce photography guides and image-quality checklists.
-- [ ] Organize licensed/owned fashion model reference assets and usage terms.
-- [ ] Publish practical before-and-after use cases with accurate product context.
-- [ ] Add a lightweight image preparation utility.
-- [ ] Add a lightweight image validation utility.
-- [ ] Add usage examples and tests for every published tool.
+## Weeks 1–2 — First real Modelify.fit case & attribution loop
 
-## Phase 3 — Developer discovery
+- [ ] Run one licensed real garment (clear stripes or print) end-to-end on Modelify.fit, documenting exact inputs, settings, raw output, failure points, and rework.
+- [ ] Feature the real Modelify.fit before-and-after case on both `README.md` / `README.zh-CN.md` and the GitHub Pages hero/showcase (`site/index.html`), linking directly to the matching product workflow (`/flat-lay-to-model`).
+- [ ] Verify the end-to-end `utm_content` → signup → `first_generation_completed` attribution path on Modelify.fit (including consent-banner edge cases).
+- [ ] Update GitHub repository Topics and Social Preview image, then distribute the real case in targeted e-commerce & developer channels.
 
-- [ ] Publish a reproducible Shopify-related example where the workflow and interfaces are verified.
-- [ ] Publish small Python and/or TypeScript utilities where they solve a real audience problem.
-- [ ] Add contributor-friendly issues and documentation.
-- [ ] Improve repository screenshots and social preview.
-- [ ] Publish technical tutorials targeting relevant developer and e-commerce searches.
+**Exit criteria:** Visitors can inspect input/output fidelity in 30 seconds, download sample assets, and land on the matching Modelify.fit scenario with distinct `utm_content` tracking.
 
-## Phase 4 — Ongoing acquisition and optimization
+## Weeks 3–6 — Garment fidelity library & first zero-key web utility
 
-- [ ] Publish one meaningful resource, guide, example, or tool improvement each week.
-- [ ] Review GitHub traffic, search terms, stars, forks, and referral clicks monthly.
-- [ ] Analyze Modelify visits and registrations attributed to GitHub.
-- [ ] Improve the README and calls to action based on measured behavior.
-- [ ] Prioritize content that attracts relevant merchants and developers, not vanity traffic.
+- [ ] Expand to 3–4 full garment-fidelity cases covering high-drift categories: striped/printed top, denim bottoms, draped dress, and outerwear/ghost mannequin.
+- [ ] Distill a reusable **E-commerce Apparel Image QA Checklist** (print accuracy, neckline/collar, fabric texture, fit/drape, background compliance).
+- [ ] Ship 1 zero-backend, zero-API-key browser utility on GitHub Pages (e.g., side-by-side **Source vs. Generated Fidelity Inspector** with synchronized zoom) embedded directly from each case page.
+- [ ] Walk 3–5 apparel merchants or designers through the workflow with their own garment photos; log exact friction points (pre-upload prep vs. output QA).
+
+**Exit criteria:** At least 3 real merchants complete the workflow with their own product photos, and real friction data determines the first CLI tool.
+
+## Weeks 7–10 — High-signal CLI tool (`tools/`) & v0.2 Release
+
+- [ ] Build and publish 1 focused, tested CLI utility under `tools/` targeting the #1 verified merchant/developer bottleneck:
+  - If pre-upload friction dominates: `garment-check` + `garment-prep` (Amazon/Shopify/Etsy main-image compliance checks for RGB 255 white background, framing ratio, resolution, aspect ratio, and batch normalization).
+  - If post-generation/workflow friction dominates: a lightweight verification or reproducible Shopify catalog image audit script.
+- [ ] Include automated tests, sample inputs, clear `npx` / CLI usage docs, and a terminal demo GIF.
+- [ ] Cut a tagged GitHub Release (`v0.2`) and cross-link tools and examples with dedicated `utm_content` tags.
+
+**Exit criteria:** Developers can run the CLI in one command with zero API keys and passing tests; tool output links naturally to the next workflow step.
+
+## Weeks 11–12 — Ecosystem distribution & 90-day review
+
+- [ ] Package the validated `tools/` utility as a lightweight **MCP Server / Agent Skill** for e-commerce apparel image checks and preparation, and submit it to relevant community directories.
+- [ ] Review 90-day funnel metrics by `utm_content` (cases vs. web utility vs. CLI vs. MCP): visits → signups → first successful generation → paid conversion.
+- [ ] Prune low-impact formats and double down on the highest-converting resource type for the next quarter.
 
 ## Out of scope
 
-- Building an independent image-generation engine.
-- Reimplementing Modelify's provider integrations, workers, queues, model library, accounts, or paid workspace.
-- Building a standalone SaaS backend, billing system, or credits system.
-- Shipping speculative SDKs or API examples before the corresponding Modelify interfaces exist.
+- Building an independent hosted AI image-generation engine or multi-provider orchestration backend.
+- Reimplementing Modelify's user accounts, job queues, billing/credits system, or paid workspace.
+- Shipping speculative SDKs or API examples before corresponding public Modelify interfaces exist.
 
 ## Release principle
 
-Only mark a resource or tool complete after its content, instructions, and relevant verification are committed. Product capabilities must be described according to the current Modelify product, not roadmap assumptions.
+Only mark a resource, case, or tool complete after its files, instructions, and verification are committed. Every example must accurately disclose its source tool, limitations, and observed failure modes.

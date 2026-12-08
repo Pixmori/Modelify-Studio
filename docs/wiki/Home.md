@@ -7,7 +7,6 @@ Welcome to the Modelify Studio open-source resource hub.
 ## Start here
 
 - [Project positioning](../PRODUCT.md) — what Studio is and what it intentionally does not build.
-- [Growth strategy](../GROWTH-STRATEGY.md) — audience, content pillars, attribution, and measurement.
 - [Roadmap](../ROADMAP.md) — planned resources and publishing priorities.
 - [Contributing](../../CONTRIBUTING.md) — how to contribute.
 
@@ -23,18 +22,17 @@ These areas will be populated incrementally. Do not assume a tool, integration, 
 
 ## Try Modelify
 
-If you want to create AI fashion model photography from clothing images, visit **[Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)**.
+If you want to create AI fashion model photography from clothing images, visit **[Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=wiki_home)**.
 
 Modelify is the commercial product. Studio provides useful resources and examples; it does not replace the hosted Modelify service.
 
 ## Project links
 
-- [Modelify website](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio)
+- [Modelify website](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=wiki_home)
 - [GitHub repository](https://github.com/Pixmori/Modelify-Studio)
 - [English README](../../README.md)
 - [简体中文 README](../../README.zh-CN.md)
 - [Project positioning](../PRODUCT.md)
-- [Growth strategy](../GROWTH-STRATEGY.md)
 - [Roadmap](../ROADMAP.md)
 
 ## Documentation rule

@@ -1,5 +1,5 @@
 const repositoryUrl = "https://github.com/Pixmori/Modelify-Studio";
-const modelifyUrl = "https://modelify.fit/?utm_source=modelify_studio&utm_medium=referral&utm_campaign=modelify_studio";
+const modelifyUrl = "https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_home";
 
 const resources = [
   {
