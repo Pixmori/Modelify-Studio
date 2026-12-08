@@ -49,4 +49,4 @@ Upload the source image to a tool that accepts image references, paste the promp
 - [ ] Check the neckline, sleeves, and hem for changes.
 - [ ] Reject or revise the output if it misrepresents color, fit, material, or construction.
 
-[More prompt recipes](../../prompts/README.md) · [Try Flat-Lay to Model on Modelify](https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=striped_tee_case)
+[Inspect side-by-side in browser](https://pixmori.github.io/Modelify-Studio/inspector.html?case=tee) · [Garment QA Checklist](../../docs/GARMENT_QA_CHECKLIST.md) · [More prompt recipes](../../prompts/README.md) · [Try Flat-Lay to Model on Modelify](https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=striped_tee_case)

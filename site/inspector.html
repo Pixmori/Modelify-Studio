@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11100f">
+<link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/apps/web/public/icon.webp">
+<title>Garment Fidelity Inspector — Modelify Studio</title>
+<meta name="description" content="Zero-backend browser tool to inspect AI-generated fashion photos side-by-side against source garment references with synchronized zoom and QA checklist.">
+<style>
+:root{color-scheme:dark;--bg:#11100f;--panel:#191817;--panel2:#211f1c;--text:#f4f0e9;--muted:#aaa39a;--gold:#d7b77a;--line:#37322b;--ok:#5fb38b;--warn:#d98a5b;--max:1240px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.08em;font-size:14px}
+.brand img{width:32px;height:32px;object-fit:contain}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}
+.navlinks a:hover{color:var(--text)}
+.navright{display:flex;gap:10px;align-items:center}
+.lang{border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;padding:7px 12px;border-radius:3px;font-size:12px}
+.lang:hover{border-color:var(--gold);color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:#17130c;border-color:var(--gold)}
+.btn.active{border-color:var(--gold);color:var(--gold);background:#252018}
+.head{padding:36px 0 24px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.head h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);margin:10px 0 8px;line-height:1.15}
+.head p{color:var(--muted);max-width:720px;margin:0;font-size:14px}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
+.group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.group-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-right:4px}
+.zoom-readout{font-variant-numeric:tabular-nums;font-size:12px;color:var(--gold);min-width:42px;text-align:center}
+input[type=range]{accent-color:var(--gold);cursor:pointer}
+.workspace{display:grid;grid-template-columns:1.55fr .95fr;gap:20px;padding-bottom:56px;align-items:start}
+.stage-card{background:var(--panel);border:1px solid var(--line);padding:16px}
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pane{border:1px solid var(--line);background:#141312;display:flex;flex-direction:column}
+.pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.pane-title{font-weight:600;color:var(--text)}
+.pane-meta{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.viewport{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#0d0c0b;cursor:grab;user-select:none;touch-action:none}
+.viewport:active{cursor:grabbing}
+.viewport img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center center;pointer-events:none;will-change:transform}
+.pane-foot{padding:10px 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.file-label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:3px;font-size:11px;color:var(--text);cursor:pointer;background:var(--panel2)}
+.file-label:hover{border-color:var(--gold)}
+.file-input{display:none}
+.drop-hint{font-size:11px;color:var(--muted)}
+.split-wrap{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);background:#0d0c0b;cursor:ew-resize;user-select:none;touch-action:none}
+.split-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.split-top{position:absolute;inset:0;overflow:hidden}
+.split-line{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);pointer-events:none}
+.split-knob{position:absolute;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:var(--gold);color:#17130c;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;box-shadow:0 2px 10px #0008}
+.split-badge{position:absolute;top:12px;padding:4px 9px;background:#11100fcc;border:1px solid var(--line);font-size:11px;color:var(--text);pointer-events:none}
+.qa-card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.qa-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.verdict{font-size:11px;padding:4px 9px;border-radius:2px;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.verdict.pass{border-color:var(--ok);color:var(--ok)}
+.verdict.drift{border-color:var(--warn);color:var(--warn)}
+.qa-list{list-style:none;padding:0;margin:14px 0 18px}
+.qa-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa-item-text{font-size:13px}
+.qa-item-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.state-btns{display:flex;gap:4px;flex-shrink:0}
+.sbtn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:4px 8px;font-size:11px;border-radius:2px;cursor:pointer}
+.sbtn.is-pass{border-color:var(--ok);color:var(--ok);background:#5fb38b18}
+.sbtn.is-drift{border-color:var(--warn);color:var(--warn);background:#d98a5b18}
+.qa-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note-box{margin-top:16px;padding:12px;border:1px solid var(--line);background:#141312;font-size:12px;color:var(--muted)}
+.footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.zh{display:none}
+body.cn .en{display:none}
+body.cn .zh{display:initial}
+@media(max-width:960px){.workspace{grid-template-columns:1fr}.side-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/apps/web/public/icon.webp" alt=""><span>MODELIFY <span style="color:var(--gold)">STUDIO</span></span></a>
+  <nav class="navlinks">
+    <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+    <a href="https://github.com/Pixmori/Modelify-Studio/tree/main/examples"><span class="en">Examples</span><span class="zh">实测案例</span></a>
+    <a href="https://github.com/Pixmori/Modelify-Studio/blob/main/docs/GARMENT_QA_CHECKLIST.md"><span class="en">QA Checklist</span><span class="zh">质检清单</span></a>
+  </nav>
+  <div class="navright">
+    <button class="lang" id="langBtn">中文</button>
+    <a class="btn primary" href="https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_inspector_nav"><span class="en">Try Modelify ↗</span><span class="zh">试用 Modelify ↗</span></a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="head">
+    <div class="eyebrow"><span class="en">Zero-backend browser utility · Runs locally</span><span class="zh">零后端浏览器工具 · 全程本地运行</span></div>
+    <h1><span class="en">Garment Fidelity Inspector</span><span class="zh">服装保真并排质检器</span></h1>
+    <p><span class="en">Inspect source garment references against AI-generated model photos with synchronized pan/zoom and an apparel QA checklist. Upload your own files locally—nothing leaves your browser.</span><span class="zh">将服装原图与 AI 模特成图放在同一视口同步缩放对比，逐项核查扣位、印花、面料与版型跑偏。支持本地拖入图片，全程不上传服务器。</span></p>
+  </section>
+
+  <section class="toolbar">
+    <div class="group">
+      <span class="group-label"><span class="en">Sample case</span><span class="zh">内置案例</span></span>
+      <button class="btn" data-preset="coat"><span class="en">Camel Wool Coat</span><span class="zh">驼色羊毛大衣</span></button>
+      <button class="btn" data-preset="dress"><span class="en">Burgundy Satin Dress</span><span class="zh">酒红缎面长裙</span></button>
+      <button class="btn" data-preset="tee"><span class="en">Striped Tee Draft</span><span class="zh">条纹 T 恤初稿</span></button>
+    </div>
+    <div class="group">
+      <span class="group-label"><span class="en">View</span><span class="zh">视图</span></span>
+      <button class="btn active" id="modeSideBtn"><span class="en">Side-by-side</span><span class="zh">并排对比</span></button>
+      <button class="btn" id="modeSplitBtn"><span class="en">Split slider</span><span class="zh">左右滑块</span></button>
+      <span class="group-label" style="margin-left:8px"><span class="en">Zoom</span><span class="zh">缩放</span></span>
+      <input type="range" id="zoomRange" min="1" max="4" step="0.1" value="1" aria-label="Zoom level">
+      <span class="zoom-readout" id="zoomReadout">1.0×</span>
+      <button class="btn" id="resetViewBtn"><span class="en">Reset</span><span class="zh">重置</span></button>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="stage-card">
+      <div class="side-grid" id="sideStage">
+        <div class="pane" data-drop="source">
+          <div class="pane-head">
+            <span class="pane-title"><span class="en">01 · Source garment</span><span class="zh">01 · 服装原图</span></span>
+            <span class="pane-meta" id="sourceMeta">—</span>
+          </div>
+          <div class="viewport" id="sourceViewport">
+            <img id="sourceImg" alt="Source garment reference">
+          </div>
+          <div class="pane-foot">
+            <label class="file-label">
+              <span class="en">Upload source image</span><span class="zh">上传原图</span>
+              <input class="file-input" type="file" id="sourceInput" accept="image/*">
+            </label>
+            <span class="drop-hint"><span class="en">Drag to pan · Drop image</span><span class="zh">拖动平移 · 可拖放图片</span></span>
+          </div>
+        </div>
+        <div class="pane" data-drop="output">
+          <div class="pane-head">
+            <span class="pane-title"><span class="en">02 · Generated output</span><span class="zh">02 · AI 生成成图</span></span>
+            <span class="pane-meta" id="outputMeta">—</span>
+          </div>
+          <div class="viewport" id="outputViewport">
+            <img id="outputImg" alt="Generated on-model image">
+          </div>
+          <div class="pane-foot">
+            <label class="file-label">
+              <span class="en">Upload output image</span><span class="zh">上传成图</span>
+              <input class="file-input" type="file" id="outputInput" accept="image/*">
+            </label>
+            <span class="drop-hint"><span class="en">Zoom synced with source</span><span class="zh">与原图同步缩放平移</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-wrap" id="splitStage" style="display:none">
+        <img id="splitOutputImg" alt="Generated output">
+        <div class="split-top" id="splitTop">
+          <img id="splitSourceImg" alt="Source garment">
+        </div>
+        <div class="split-line" id="splitLine" style="left:50%"><div class="split-knob">↔</div></div>
+        <span class="split-badge" style="left:12px"><span class="en">Source</span><span class="zh">原图</span></span>
+        <span class="split-badge" style="right:12px"><span class="en">Generated</span><span class="zh">成图</span></span>
+      </div>
+    </div>
+
+    <aside class="qa-card">
+      <div class="qa-head">
+        <div>
+          <div class="eyebrow"><span class="en">Pre-publish audit</span><span class="zh">上架前保真复核</span></div>
+          <h2 style="font-size:19px;margin:4px 0 0"><span class="en">Fidelity QA Checklist</span><span class="zh">商品图验收清单</span></h2>
+        </div>
+        <span class="verdict" id="verdictBadge">Pending</span>
+      </div>
+      <ul class="qa-list" id="qaList"></ul>
+      <div class="qa-actions">
+        <button class="btn" id="copyReportBtn"><span class="en">Copy QA report</span><span class="zh">复制质检报告</span></button>
+        <a class="btn primary" id="rerunLink" href="https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_inspector"><span class="en">Re-run on Modelify ↗</span><span class="zh">去 Modelify 重跑一次 ↗</span></a>
+      </div>
+      <div class="note-box" id="presetNote"></div>
+    </aside>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Modelify Studio · Apache-2.0 · Runs 100% in your browser</span>
+    <div style="display:flex;gap:18px">
+      <a href="index.html">Studio Home</a>
+      <a href="https://github.com/Pixmori/Modelify-Studio/blob/main/docs/GARMENT_QA_CHECKLIST.md">Full Checklist</a>
+      <a href="https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_inspector_footer">Modelify.fit</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+const RAW = "https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/examples/";
+const PRESETS = {
+  coat: {
+    source: RAW + "camel-wool-coat/garment-hanger.jpg",
+    output: RAW + "camel-wool-coat/on-model-output.jpg",
+    noteEn: "Preset note: 6-button (3x2) layout, peak lapels, and pockets held up well. Check top button height and loft backdrop vs. marketplace rules.",
+    noteZh: "案例备注：6 粒双排扣（3×2）、戗驳领与口袋保留完整；需复核最上方扣位与影棚背景是否符合平台白底要求。",
+    url: "https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_inspector_coat"
+  },
+  dress: {
+    source: RAW + "burgundy-satin-dress/garment-hanger.jpg",
+    output: RAW + "burgundy-satin-dress/on-model-output.jpg",
+    noteEn: "Preset note: Burgundy satin sheen and cowl neckline stayed true. Hair covers one shoulder strap—verify symmetry if needed.",
+    noteZh: "案例备注：酒红缎面光泽与荡领垂坠感保留自然；长发遮挡单侧细肩带，若作详情页主图建议核查对称性。",
+    url: "https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_inspector_dress"
+  },
+  tee: {
+    source: RAW + "striped-tee-catalog/garment-reference.png",
+    output: RAW + "striped-tee-catalog/on-model-draft.jpg",
+    noteEn: "Preset note: Illustrative draft kept 3 stripes & M7 patch, but stripes drifted wider/darker and sleeves look tighter.",
+    noteZh: "案例备注：初稿保留了三条纹与 M7 胸标，但横纹偏宽偏深、袖口略紧，适合作为反面跑偏复核练习。",
+    url: "https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_inspector_tee"
+  }
+};
+
+const QA_ITEMS = [
+  { id: "collar", en: "Collar / neckline shape", zh: "领口 / 驳领结构", subEn: "Lapel peak, cowl drape, or crew neck depth", subZh: "领型、深浅与对称度是否一致" },
+  { id: "hardware", en: "Buttons, zippers & pockets", zh: "纽扣、拉链与口袋数量", subEn: "Exact count, spacing, and flap placement", subZh: "排布行列、数量与袋盖位置" },
+  { id: "prints", en: "Prints, stripes & chest logos", zh: "印花、条纹与胸标", subEn: "Stripe width/color and unmirrored text", subZh: "条纹宽窄间距及文字是否变形" },
+  { id: "fabric", en: "Fabric texture & SKU color", zh: "面料质感与真实色差", subEn: "Wool/satin sheen without warm lighting shift", subZh: "纹理肌理与色温是否还原实物" },
+  { id: "fit", en: "Sleeve & silhouette drape", zh: "袖型与版型垂坠感", subEn: "No artificial tightening or hidden straps", subZh: "是否过度收紧或被头发/手部遮挡" },
+  { id: "bg", en: "Channel background rules", zh: "上架渠道背景规范", subEn: "Editorial PDP vs. pure RGB 255 white main", subZh: "独立站实景 vs 亚马逊纯白主图" }
+];
+
+const state = { zoom: 1, x: 0, y: 0, mode: "side", qa: {}, preset: "coat", split: 50 };
+const $ = (id) => document.getElementById(id);
+
+function applyTransform() {
+  const t = `translate(${state.x}px, ${state.y}px) scale(${state.zoom})`;
+  $("sourceImg").style.transform = t;
+  $("outputImg").style.transform = t;
+  $("zoomReadout").textContent = state.zoom.toFixed(1) + "×";
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  $("sideStage").style.display = mode === "side" ? "grid" : "none";
+  $("splitStage").style.display = mode === "split" ? "block" : "none";
+  $("modeSideBtn").classList.toggle("active", mode === "side");
+  $("modeSplitBtn").classList.toggle("active", mode === "split");
+}
+
+function loadImages(srcUrl, outUrl, metaText) {
+  $("sourceImg").src = srcUrl;
+  $("outputImg").src = outUrl;
+  $("splitSourceImg").src = srcUrl;
+  $("splitOutputImg").src = outUrl;
+  if (metaText) $("presetNote").textContent = metaText;
+}
+
+function bindMeta(imgEl, metaEl) {
+  imgEl.addEventListener("load", () => {
+    metaEl.textContent = `${imgEl.naturalWidth} × ${imgEl.naturalHeight}px`;
+  });
+}
+bindMeta($("sourceImg"), $("sourceMeta"));
+bindMeta($("outputImg"), $("outputMeta"));
+
+function selectPreset(key) {
+  const p = PRESETS[key] || PRESETS.coat;
+  state.preset = key;
+  document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+  const isCn = document.body.classList.contains("cn");
+  loadImages(p.source, p.output, isCn ? p.noteZh : p.noteEn);
+  $("rerunLink").href = p.url;
+  state.zoom = 1; state.x = 0; state.y = 0; $("zoomRange").value = "1";
+  applyTransform();
+}
+
+function renderQA() {
+  const list = $("qaList");
+  list.innerHTML = "";
+  QA_ITEMS.forEach(item => {
+    const val = state.qa[item.id] || "";
+    const li = document.createElement("li");
+    li.className = "qa-item";
+    li.innerHTML = `
+      <div>
+        <div class="qa-item-text"><span class="en">${item.en}</span><span class="zh">${item.zh}</span></div>
+        <div class="qa-item-sub"><span class="en">${item.subEn}</span><span class="zh">${item.subZh}</span></div>
+      </div>
+      <div class="state-btns">
+        <button class="sbtn ${val === "pass" ? "is-pass" : ""}" data-qa="${item.id}" data-val="pass">Pass</button>
+        <button class="sbtn ${val === "drift" ? "is-drift" : ""}" data-qa="${item.id}" data-val="drift">Drift</button>
+      </div>`;
+    list.appendChild(li);
+  });
+  updateVerdict();
+}
+
+function updateVerdict() {
+  const vals = Object.values(state.qa);
+  const badge = $("verdictBadge");
+  badge.classList.remove("pass", "drift");
+  if (vals.includes("drift")) {
+    badge.textContent = "Rework needed";
+    badge.classList.add("drift");
+  } else if (vals.filter(Boolean).length === QA_ITEMS.length) {
+    badge.textContent = "Ready to publish";
+    badge.classList.add("pass");
+  } else {
+    badge.textContent = `${vals.filter(Boolean).length}/${QA_ITEMS.length} checked`;
+  }
+}
+
+$("qaList").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-qa]");
+  if (!btn) return;
+  const { qa, val } = btn.dataset;
+  state.qa[qa] = state.qa[qa] === val ? "" : val;
+  renderQA();
+});
+
+document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => selectPreset(btn.dataset.preset)));
+$("modeSideBtn").addEventListener("click", () => setMode("side"));
+$("modeSplitBtn").addEventListener("click", () => setMode("split"));
+$("zoomRange").addEventListener("input", (e) => { state.zoom = parseFloat(e.target.value); if (state.zoom <= 1) { state.x = 0; state.y = 0; } applyTransform(); });
+$("resetViewBtn").addEventListener("click", () => { state.zoom = 1; state.x = 0; state.y = 0; $("zoomRange").value = "1"; applyTransform(); });
+
+// Synchronized drag-to-pan across both viewports
+let drag = null;
+[$("sourceViewport"), $("outputViewport")].forEach(vp => {
+  vp.addEventListener("pointerdown", (e) => { if (state.zoom <= 1) return; drag = { sx: e.clientX - state.x, sy: e.clientY - state.y }; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener("pointermove", (e) => { if (!drag) return; state.x = e.clientX - drag.sx; state.y = e.clientY - drag.sy; applyTransform(); });
+  vp.addEventListener("pointerup", () => { drag = null; });
+  vp.addEventListener("pointercancel", () => { drag = null; });
+});
+
+// Split slider interaction
+let sliding = false;
+function updateSplit(clientX) {
+  const rect = $("splitStage").getBoundingClientRect();
+  const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+  state.split = pct;
+  $("splitTop").style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+  $("splitLine").style.left = pct + "%";
+}
+$("splitStage").addEventListener("pointerdown", (e) => { sliding = true; updateSplit(e.clientX); $("splitStage").setPointerCapture(e.pointerId); });
+$("splitStage").addEventListener("pointermove", (e) => { if (sliding) updateSplit(e.clientX); });
+$("splitStage").addEventListener("pointerup", () => { sliding = false; });
+updateSplit($("splitStage").getBoundingClientRect().left + 200);
+
+// Local file uploads & drag-and-drop
+function handleLocalFile(file, target) {
+  if (!file || !file.type.startsWith("image/")) return;
+  const url = URL.createObjectURL(file);
+  if (target === "source") {
+    $("sourceImg").src = url;
+    $("splitSourceImg").src = url;
+  } else {
+    $("outputImg").src = url;
+    $("splitOutputImg").src = url;
+  }
+  $("presetNote").textContent = `Custom local file loaded (${file.name}). Processed locally in your browser.`;
+}
+$("sourceInput").addEventListener("change", (e) => handleLocalFile(e.target.files[0], "source"));
+$("outputInput").addEventListener("change", (e) => handleLocalFile(e.target.files[0], "output"));
+document.querySelectorAll("[data-drop]").forEach(el => {
+  el.addEventListener("dragover", (e) => e.preventDefault());
+  el.addEventListener("drop", (e) => { e.preventDefault(); handleLocalFile(e.dataTransfer.files[0], el.dataset.drop); });
+});
+
+// Copy QA report
+$("copyReportBtn").addEventListener("click", async () => {
+  const lines = [
+    `# Garment Fidelity QA Report (${$("verdictBadge").textContent})`,
+    `- Source: ${$("sourceMeta").textContent}`,
+    `- Output: ${$("outputMeta").textContent}`,
+    "",
+    ...QA_ITEMS.map(i => `- [${state.qa[i.id] === "pass" ? "x" : state.qa[i.id] === "drift" ? "!" : " "}] ${i.en}: ${state.qa[i.id] || "unchecked"}`)
+  ];
+  try {
+    await navigator.clipboard.writeText(lines.join("\n"));
+    const prev = $("copyReportBtn").textContent;
+    $("copyReportBtn").textContent = "Copied ✓";
+    setTimeout(() => { $("copyReportBtn").textContent = prev; }, 1500);
+  } catch { /* clipboard unavailable */ }
+});
+
+// Language toggle
+$("langBtn").addEventListener("click", () => {
+  const cn = !document.body.classList.contains("cn");
+  document.body.classList.toggle("cn", cn);
+  document.documentElement.lang = cn ? "zh-CN" : "en";
+  $("langBtn").textContent = cn ? "EN" : "中文";
+  const p = PRESETS[state.preset];
+  if (p) $("presetNote").textContent = cn ? p.noteZh : p.noteEn;
+});
+
+const initialCase = new URLSearchParams(location.search).get("case");
+renderQA();
+selectPreset(PRESETS[initialCase] ? initialCase : "coat");
+</script>
+</body>
+</html>

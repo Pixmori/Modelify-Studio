@@ -31,4 +31,4 @@ A Modelify.fit before-and-after showcase case converting a hanger-shot double-br
 - [ ] Verify that added styling layers (knitwear, trousers, footwear) match your brand palette.
 - [ ] Confirm background compliance (editorial loft vs. pure white marketplace main image).
 
-[All examples](../README.md) · [Prompt recipes](../../prompts/README.md) · [Try Outerwear on Modelify](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=camel_coat_case)
+[Inspect side-by-side in browser](https://pixmori.github.io/Modelify-Studio/inspector.html?case=coat) · [All examples](../README.md) · [Garment QA Checklist](../../docs/GARMENT_QA_CHECKLIST.md) · [Try Outerwear on Modelify](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=camel_coat_case)

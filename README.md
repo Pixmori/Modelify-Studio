@@ -18,9 +18,19 @@ Modelify Studio is the open-source growth and developer-resource project around 
 
 Peak lapels, the 6-button (3×2) layout, chest welt pocket, hip flap pockets, and brushed wool texture held up cleanly. Check buttoning height and switch to a plain studio backdrop if you need Amazon-compliant white main images.
 
-**[Inspect the camel wool coat QA case](examples/camel-wool-coat/README.md)** · **[Try Outerwear on Modelify](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=readme_camel_coat)**
+**[Inspect the camel wool coat QA case](examples/camel-wool-coat/README.md)** · **[Open in Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=coat)** · **[Try Outerwear on Modelify](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=readme_camel_coat)**
 
-### 2. Striped T-shirt flat-lay draft (illustrative fidelity drift check)
+### 2. Burgundy satin cowl-neck slip dress (Modelify.fit showcase)
+
+| Hanger reference | Modelify.fit on-model output |
+| :---: | :---: |
+| <img src="examples/burgundy-satin-dress/garment-hanger.jpg" width="230" alt="Burgundy satin cowl-neck slip dress on a black hanger" /> | <img src="examples/burgundy-satin-dress/on-model-output.jpg" width="230" alt="Model walking in a gallery wearing the burgundy satin slip dress" /> |
+
+Liquid satin sheen, cowl neckline folds, and midi bias-cut hem translated cleanly. Hair covers one spaghetti strap, so confirm strap symmetry and hip drape before publishing.
+
+**[Inspect the satin dress QA case](examples/burgundy-satin-dress/README.md)** · **[Open in Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=dress)** · **[Garment QA Checklist](docs/GARMENT_QA_CHECKLIST.md)**
+
+### 3. Striped T-shirt flat-lay draft (illustrative fidelity drift check)
 
 | Synthetic flat-lay reference | AI-generated on-model draft |
 | :---: | :---: |

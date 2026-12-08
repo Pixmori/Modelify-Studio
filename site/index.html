@@ -20,7 +20,7 @@
 <body>
 <header class="top"><div class="wrap nav">
 <a class="brand" href="#"><img class="brand-logo" src="https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/apps/web/public/icon.webp" alt="Modelify Studio logo" width="36" height="36"><span>MODELIFY <span style="color:var(--gold)">STUDIO</span></span></a>
-<nav class="navlinks"><a href="#case"><span class="en">Case Study</span><span class="zh">实测案例</span></a><a href="#resources"><span class="en">Resources</span><span class="zh">开源资源</span></a><a href="#about"><span class="en">About</span><span class="zh">项目定位</span></a><a href="https://github.com/Pixmori/Modelify-Studio">GitHub ↗</a></nav>
+<nav class="navlinks"><a href="#case"><span class="en">Case Study</span><span class="zh">实测案例</span></a><a href="inspector.html"><span class="en">Fidelity Inspector</span><span class="zh">并排质检器</span></a><a href="#resources"><span class="en">Resources</span><span class="zh">开源资源</span></a><a href="https://github.com/Pixmori/Modelify-Studio">GitHub ↗</a></nav>
 <div class="navright"><button class="lang" id="lang" aria-label="Switch language">中文</button><a class="btn primary" href="https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_nav"><span class="en">Explore Modelify ↗</span><span class="zh">体验 Modelify ↗</span></a></div>
 </div></header>
 <main>
@@ -47,8 +47,9 @@
 <li><strong><span class="en">Check:</span><span class="zh">复核：</span></strong> <span class="en">Top button tension sits slightly higher; editorial loft backdrop needs plain white for Amazon main images.</span><span class="zh">最上方扣位略偏高；影棚实景适合独立站，亚马逊主图需改选纯白底。</span></li>
 <li><strong><span class="en">Also see:</span><span class="zh">更多案例：</span></strong> <span class="en"><a href="https://github.com/Pixmori/Modelify-Studio/blob/main/examples/striped-tee-catalog/README.md" style="color:var(--gold);text-decoration:underline">Striped T-shirt drift QA case ↗</a></span><span class="zh"><a href="https://github.com/Pixmori/Modelify-Studio/blob/main/examples/striped-tee-catalog/README.md" style="color:var(--gold);text-decoration:underline">条纹 T 恤跑偏复核案例 ↗</a></span></li>
 </ul>
-<div class="hero-actions" style="margin-top:0">
+<div class="hero-actions">
 <a class="btn primary" href="https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=pages_case_coat"><span class="en">Try with your garment ↗</span><span class="zh">用自己的服装图试一次 ↗</span></a>
+<a class="btn" href="inspector.html?case=coat"><span class="en">Open in Fidelity Inspector ↗</span><span class="zh">在质检器中放大对比 ↗</span></a>
 <a class="btn" href="https://github.com/Pixmori/Modelify-Studio/blob/main/examples/camel-wool-coat/README.md"><span class="en">Full coat QA report ↗</span><span class="zh">查看完整大衣质检报告 ↗</span></a>
 </div>
 </div>
@@ -58,9 +59,9 @@
 <div class="section-head"><div><div class="eyebrow"><span class="en">Explore the repository</span><span class="zh">探索项目资源</span></div><h2><span class="en">Useful by itself.<br>Better with Modelify.</span><span class="zh">开源资源独立有用，<br>也能连接真实创作。</span></h2></div><p class="section-intro"><span class="en">A growing collection of practical resources. We publish each item when it is ready, documented and useful—not just to fill a roadmap.</span><span class="zh">持续建设的实用资源集合。每项内容都会在真正完成、具备说明并可使用后发布，而不是只为填充路线图。</span></p></div>
 <div class="grid">
 <a class="card" href="https://github.com/Pixmori/Modelify-Studio/tree/main/prompts"><span class="num">01</span><h3>Prompt Collections</h3><p>Reusable prompt recipes for on-model catalog, ghost mannequin, lifestyle, and garment detail shots.</p><span class="tag">Prompts · 4 recipes available</span></a>
-<a class="card" href="https://github.com/Pixmori/Modelify-Studio/tree/main/docs"><span class="num">02</span><h3>Photography Guides</h3><p>Practical guidance for e-commerce imagery, garment presentation and image quality.</p><span class="tag">Guides · Available</span></a>
-<a class="card" href="https://github.com/Pixmori/Modelify-Studio/tree/main/tools"><span class="num">03</span><h3>Lightweight Tools</h3><p>Browser fidelity checks and CLI utilities for image preparation and compliance validation.</p><span class="tag">Tools · Weeks 3–10</span></a>
-<a class="card" href="https://github.com/Pixmori/Modelify-Studio/tree/main/examples"><span class="num">04</span><h3>Real-world Examples</h3><p>Before-and-after garment workflows with downloadable inputs, drift notes, and QA checklists.</p><span class="tag">Examples · 2 cases available</span></a>
+<a class="card" href="https://github.com/Pixmori/Modelify-Studio/blob/main/docs/GARMENT_QA_CHECKLIST.md"><span class="num">02</span><h3>Photography &amp; QA Guides</h3><p>Pre-publish garment fidelity checklist and practical e-commerce imagery guidance.</p><span class="tag">Guides · QA Checklist ready</span></a>
+<a class="card" href="inspector.html"><span class="num">03</span><h3>Fidelity Inspector</h3><p>Zero-backend browser tool to zoom and audit source garments vs. AI outputs side-by-side.</p><span class="tag">Web Tool · Launch now ↗</span></a>
+<a class="card" href="https://github.com/Pixmori/Modelify-Studio/tree/main/examples"><span class="num">04</span><h3>Real-world Examples</h3><p>Before-and-after garment workflows with downloadable inputs, drift notes, and QA checklists.</p><span class="tag">Examples · 3 cases available</span></a>
 <a class="card" href="https://github.com/Pixmori/Modelify-Studio/tree/main/assets"><span class="num">05</span><h3>Visual References</h3><p>Curated, properly licensed references and before-and-after showcases.</p><span class="tag">Assets · In progress</span></a>
 <a class="card" href="https://github.com/Pixmori/Modelify-Studio/blob/main/docs/ROADMAP.md"><span class="num">06</span><h3>Open Roadmap</h3><p>See what is being prepared, what is available and how to contribute.</p><span class="tag">Community · View roadmap ↗</span></a>
 </div></div></section>

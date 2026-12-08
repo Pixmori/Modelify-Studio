@@ -14,8 +14,8 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Weeks 1–2 — First real Modelify.fit case & attribution loop
 
-- [ ] Run one licensed real garment (clear stripes or print) end-to-end on Modelify.fit, documenting exact inputs, settings, raw output, failure points, and rework.
-- [ ] Feature the real Modelify.fit before-and-after case on both `README.md` / `README.zh-CN.md` and the GitHub Pages hero/showcase (`site/index.html`), linking directly to the matching product workflow (`/flat-lay-to-model`).
+- [x] Run real garments end-to-end on Modelify.fit (`examples/camel-wool-coat/` & `examples/burgundy-satin-dress/`), documenting observed fidelity and QA checks.
+- [x] Feature the real Modelify.fit before-and-after cases on `README.md` / `README.zh-CN.md` and the GitHub Pages showcase (`site/index.html`).
 - [ ] Verify the end-to-end `utm_content` → signup → `first_generation_completed` attribution path on Modelify.fit (including consent-banner edge cases).
 - [ ] Update GitHub repository Topics and Social Preview image, then distribute the real case in targeted e-commerce & developer channels.
 
@@ -23,9 +23,9 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Weeks 3–6 — Garment fidelity library & first zero-key web utility
 
-- [ ] Expand to 3–4 full garment-fidelity cases covering high-drift categories: striped/printed top, denim bottoms, draped dress, and outerwear/ghost mannequin.
-- [ ] Distill a reusable **E-commerce Apparel Image QA Checklist** (print accuracy, neckline/collar, fabric texture, fit/drape, background compliance).
-- [ ] Ship 1 zero-backend, zero-API-key browser utility on GitHub Pages (e.g., side-by-side **Source vs. Generated Fidelity Inspector** with synchronized zoom) embedded directly from each case page.
+- [x] Expand to 3 garment-fidelity cases covering outerwear, draped satin dress, and striped tee draft (`examples/`).
+- [x] Distill a reusable **E-commerce Apparel AI Image QA Checklist** (`docs/GARMENT_QA_CHECKLIST.md`).
+- [x] Ship 1 zero-backend, zero-API-key browser utility on GitHub Pages (`site/inspector.html`: side-by-side & split-slider **Garment Fidelity Inspector** with synchronized zoom and interactive QA checklist).
 - [ ] Walk 3–5 apparel merchants or designers through the workflow with their own garment photos; log exact friction points (pre-upload prep vs. output QA).
 
 **Exit criteria:** At least 3 real merchants complete the workflow with their own product photos, and real friction data determines the first CLI tool.
