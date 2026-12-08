@@ -1,8 +1,8 @@
 # Lightweight Tools
 
-This directory is reserved for small, independently useful utilities related to fashion and e-commerce imagery.
+Small, zero-API-key utilities for fashion and e-commerce imagery:
 
-Potential directions include image metadata inspection, format/dimension checks, input-image preparation, and quality validation.
+- **[garment-check](garment-check/README.md)** — CLI to validate garment image resolution, aspect ratio, file size, pure-white background compliance, and subject framing for `ai-input`, `shopify`, and `amazon` presets.
 
 Every tool must:
 - Solve one clearly described problem.

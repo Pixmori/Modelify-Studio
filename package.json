@@ -12,6 +12,7 @@
     "dev": "pnpm --filter @modelify-studio/web dev",
     "build": "pnpm --filter @modelify-studio/web build",
     "start": "pnpm --filter @modelify-studio/web start",
+    "test": "pnpm --filter @modelify-studio/garment-check test",
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {

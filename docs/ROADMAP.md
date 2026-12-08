@@ -32,10 +32,8 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Weeks 7–10 — High-signal CLI tool (`tools/`) & v0.2 Release
 
-- [ ] Build and publish 1 focused, tested CLI utility under `tools/` targeting the #1 verified merchant/developer bottleneck:
-  - If pre-upload friction dominates: `garment-check` + `garment-prep` (Amazon/Shopify/Etsy main-image compliance checks for RGB 255 white background, framing ratio, resolution, aspect ratio, and batch normalization).
-  - If post-generation/workflow friction dominates: a lightweight verification or reproducible Shopify catalog image audit script.
-- [ ] Include automated tests, sample inputs, clear `npx` / CLI usage docs, and a terminal demo GIF.
+- [x] Build and publish 1 focused, tested CLI utility under `tools/` (`tools/garment-check`: Amazon/Shopify/AI-input resolution, file size, aspect ratio, pure-white background, and framing validation with zero API keys).
+- [x] Include automated tests (`pnpm --filter @modelify-studio/garment-check test`), sample inputs, and CLI usage docs.
 - [ ] Cut a tagged GitHub Release (`v0.2`) and cross-link tools and examples with dedicated `utm_content` tags.
 
 **Exit criteria:** Developers can run the CLI in one command with zero API keys and passing tests; tool output links naturally to the next workflow step.
