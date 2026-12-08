@@ -2,6 +2,8 @@
 
 This directory contains visual case studies for AI fashion photography and e-commerce image workflows. Each case uses the same review structure: source and output, workflow provenance, garment-specific fidelity observations, limitations, and a pre-publish checklist.
 
+**Publishing standard:** follow the [Case Study Review Method](../docs/CASE_STUDY_METHOD.md) and start new pages from the [reusable case-study template](CASE_STUDY_TEMPLATE.md).
+
 ## Published cases
 
 ### 1. Double-breasted camel wool coat
@@ -32,6 +34,7 @@ Synthetic flat-lay illustration to generated draft. Includes a reconstructed reu
 
 - [Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html) — compare source and output images side by side.
 - [E-commerce Apparel AI Image QA Checklist](../docs/GARMENT_QA_CHECKLIST.md) — shared publishing checks.
+- [Case Study Review Method](../docs/CASE_STUDY_METHOD.md) — provenance, evidence, review labels, and publishing rules.
 
 ## Case study publishing standard
 
