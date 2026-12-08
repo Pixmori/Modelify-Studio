@@ -8,7 +8,7 @@ Modelify Studio is the open-source growth and developer-resource project around 
 
 [简体中文](README.zh-CN.md) · [Resources](docs/) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-## Start here: real before-and-after garment cases
+## Start here: garment case studies and fidelity reviews
 
 ### 1. Double-breasted camel wool coat (Modelify.fit showcase)
 
