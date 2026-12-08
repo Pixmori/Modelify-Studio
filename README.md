@@ -8,7 +8,7 @@ Modelify Studio is the open-source growth and developer-resource project around 
 
 [简体中文](README.zh-CN.md) · [Resources](docs/) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-## Start here: real before-and-after garment cases
+## Start here: garment case studies and fidelity reviews
 
 ### 1. Double-breasted camel wool coat (Modelify.fit showcase)
 
@@ -39,6 +39,26 @@ Liquid satin sheen, cowl neckline folds, and midi bias-cut hem translated cleanl
 The draft kept the three stripes and M7 patch, but the stripes came out wider and darker, and the sleeves looked tighter. Use it as a catalog draft, not as evidence of exact product fit.
 
 **[Get the images, copyable prompt, and QA checklist](examples/striped-tee-catalog/README.md)** · [Browse all four prompt recipes](prompts/README.md)
+
+### 4. Blue striped button-down shirt (synthetic QA illustration)
+
+| Synthetic garment reference | Conceptual on-model draft |
+| :---: | :---: |
+| <img src="examples/blue-striped-shirt/garment-reference.svg" width="230" alt="Synthetic pale-blue striped button-down shirt reference illustration" /> | <img src="examples/blue-striped-shirt/on-model-draft.svg" width="230" alt="Stylized model wearing a pale-blue striped button-down shirt" /> |
+
+A teaching example for collar points, button count, chest pockets, stripe spacing, and cuff visibility. These are hand-authored SVG illustrations, not photographs or Modelify generations.
+
+**[Read the shirt QA case](examples/blue-striped-shirt/README.md)** · **[Open in Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=shirt)**
+
+### 5. Oatmeal cable-knit sweater (synthetic QA illustration)
+
+| Synthetic garment reference | Conceptual on-model draft |
+| :---: | :---: |
+| <img src="examples/oatmeal-cable-knit/garment-reference.svg" width="230" alt="Synthetic oatmeal cable-knit sweater reference illustration" /> | <img src="examples/oatmeal-cable-knit/on-model-draft.svg" width="230" alt="Stylized model wearing an oatmeal cable-knit sweater" /> |
+
+A teaching example for cable structure, ribbed collar/cuffs/hem, sleeve volume, and the limits of judging yarn texture from generated imagery.
+
+**[Read the knitwear QA case](examples/oatmeal-cable-knit/README.md)** · **[Open in Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=knitwear)**
 
 ## Open-source QA tools (Browser, CLI & MCP)
 
