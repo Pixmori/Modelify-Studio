@@ -1,34 +1,50 @@
-# Hanger to on-model: double-breasted camel wool coat
+# Case study: double-breasted camel wool coat
 
-A Modelify.fit before-and-after showcase case converting a hanger-shot double-breasted camel wool coat into a full-body studio loft catalog photo.
+<sub>**Case type:** Modelify.fit showcase · **Workflow:** hanger reference → on-model catalog image · **Category:** outerwear</sub>
 
-| Hanger reference | Modelify.fit on-model output |
+A hanger-shot double-breasted camel wool coat was converted into a full-body studio-loft catalog image. This case documents the visible result and the checks a seller should complete before publishing.
+
+## Before and after
+
+| Original garment reference | Modelify.fit output |
 | :---: | :---: |
-| <img src="garment-hanger.jpg" width="260" alt="Double-breasted camel wool overcoat hanging on a black studio rack" /> | <img src="on-model-output.jpg" width="260" alt="Male model wearing the double-breasted camel wool overcoat in a bright loft studio" /> |
+| <img src="garment-hanger.jpg" width="300" alt="Double-breasted camel wool overcoat hanging on a black studio rack" /> | <img src="on-model-output.jpg" width="300" alt="Male model wearing the double-breasted camel wool overcoat in a bright loft studio" /> |
 | [Download input JPEG](garment-hanger.jpg) · 768 × 1024 | [Download output JPEG](on-model-output.jpg) · 1000 × 1334 |
 
-## Scenario & run context
+Repository images are web-optimized copies of the showcase assets.
 
-- **Workflow:** Hanger / flat outerwear photo → full-body on-model editorial/catalog image on [Modelify.fit](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=camel_coat_case).
-- **Garment complexity:** Structured peak lapels, 3×2 double-breasted 6-button layout, welt chest pocket, two hip flap pockets, brushed camel wool texture.
-- **Image note:** Repository copies are web-optimized JPEGs downscaled from the original showcase assets for fast browsing.
+## Workflow and garment profile
 
-## What held up and what to check before publishing
+- **Source:** hanger photograph of a double-breasted camel wool coat.
+- **Destination:** full-body on-model editorial/catalog image.
+- **Product route:** [Modelify outerwear workflow](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=camel_coat_case).
+- **Not recorded:** exact generation settings, model selection, seed, and a verbatim prompt. This page does not infer or recreate them.
+- **Details to preserve:** structured peak lapels, six-button (3×2) layout, welt chest pocket, two hip flap pockets, brushed camel wool texture.
 
-| Check | Observed result |
-| --- | --- |
-| **Lapels & collar structure** | Wide peak lapels, lapel notch angle, and structured shoulders carried over cleanly. |
-| **Button count & layout** | All 6 dark horn buttons kept the 3×2 double-breasted grid and alignment. |
-| **Pockets** | Wearer's left welt chest pocket and both lower hip flap pockets remained intact. |
-| **Fabric & color tone** | Warm camel wool texture and knee-length silhouette stayed consistent with the hanger shot. |
-| **Buttoning tension & inner layer** | The top button sits slightly higher relative to the chest pocket on the body, and the closed coat adds a charcoal knit base layer instead of showing the inner brown lining. |
-| **Background & marketplace rules** | The loft window and right-hand garment rack work well for brand lookbooks and Shopify PDPs, but pure marketplace main images (e.g., Amazon RGB 255 white background) require selecting a plain studio/white backdrop instead. |
+## Fidelity review
 
-## Pre-publish QA checklist for outerwear
+| Attribute | Observed result | Review |
+| --- | --- | --- |
+| Lapels and collar | Wide peak lapels, notch angle, and structured shoulders carried over cleanly. | <sub>Looks consistent</sub> |
+| Buttons | All six dark horn buttons retained the 3×2 double-breasted grid and alignment. | <sub>Looks consistent</sub> |
+| Pockets | Wearer's left welt chest pocket and both lower hip flap pockets remained visible. | <sub>Looks consistent</sub> |
+| Fabric and color | Warm camel wool texture and knee-length silhouette stayed consistent with the hanger image. | <sub>Looks consistent</sub> |
+| Buttoning and inner layer | Top button sits slightly higher relative to the chest pocket; a charcoal knit base layer appears instead of the inner brown lining. | <sub>Needs review</sub> |
+| Background | Loft window and garment rack suit editorial/lookbook use, but not a pure-white marketplace main image. | <sub>Channel-dependent</sub> |
+
+These are visual observations, not instrumented color or fit measurements.
+
+## Pre-publish checklist
 
 - [ ] Count every visible button and verify row/column alignment against the physical coat.
-- [ ] Check lapel width, peak/notch shape, and pocket flap placement at 100% zoom.
-- [ ] Verify that added styling layers (knitwear, trousers, footwear) match your brand palette.
-- [ ] Confirm background compliance (editorial loft vs. pure white marketplace main image).
+- [ ] Check lapel width, peak/notch shape, and pocket-flap placement at 100% zoom.
+- [ ] Confirm added styling layers (knitwear, trousers, footwear) match the brand palette and actual styling brief.
+- [ ] Verify that the background meets the destination marketplace's image rules; choose a plain white studio background when required.
+- [ ] Compare color and fabric texture with a neutral-lit source photograph.
 
-[Inspect side-by-side in browser](https://pixmori.github.io/Modelify-Studio/inspector.html?case=coat) · [All examples](../README.md) · [Garment QA Checklist](../../docs/GARMENT_QA_CHECKLIST.md) · [Try Outerwear on Modelify](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=camel_coat_case)
+## Inspect and continue
+
+- [Open this case in Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=coat)
+- [Shared garment QA checklist](../../docs/GARMENT_QA_CHECKLIST.md)
+- [Browse all cases](../README.md)
+- [Try Modelify outerwear workflow](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=camel_coat_case)

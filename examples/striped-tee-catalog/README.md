@@ -1,21 +1,25 @@
-# Flat-lay to on-model: striped T-shirt catalog draft
+# Case study: striped T-shirt catalog draft
 
-One image-generation run with a synthetic T-shirt reference. The input is an illustration, not a real SKU. The result is AI-generated, not an actual fit or material reference.
+<sub>**Case type:** illustrative synthetic example · **Workflow:** synthetic flat-lay illustration → AI-generated on-model draft · **Category:** tops</sub>
 
-| Synthetic reference | Generated draft |
+This example uses an illustrated T-shirt reference, not a real product SKU. The generated image is an illustrative draft, not evidence of actual garment fit, material behavior, or Modelify.fit generation quality.
+
+## Before and after
+
+| Synthetic garment reference | Generated illustrative draft |
 | :---: | :---: |
-| <img src="garment-reference.png" width="260" alt="Navy tee flat-lay illustration with three orange stripes and a cream M7 patch" /> | <img src="on-model-draft.jpg" width="260" alt="AI-generated adult model wearing the navy striped tee" /> |
+| <img src="garment-reference.png" width="300" alt="Navy tee flat-lay illustration with three orange stripes and a cream M7 patch" /> | <img src="on-model-draft.jpg" width="300" alt="AI-generated adult model wearing the navy striped tee" /> |
 | [Download input PNG](garment-reference.png) · 800 × 800 | [Download output JPEG](on-model-draft.jpg) · 928 × 1152 |
 
-## Run settings
+## Workflow and source notes
 
-- Tool: Agensi web image generation, Nano Banana 2.
-- Settings selected: one output, 1K, 4:5. The downloaded file measured 928 × 1152.
-- This is one illustrative result, not a benchmark or a test of the Modelify.fit generation engine or the Agensi buyer-side skill.
+- **Input:** synthetic flat-lay illustration of a deep-navy short-sleeve crew-neck T-shirt with three rust-orange horizontal stripes and a cream M7 chest patch.
+- **Tool used:** Agensi web image generation, Nano Banana 2.
+- **Selected settings:** one output, 1K, 4:5; downloaded file measured 928 × 1152.
+- **Prompt status:** the reusable prompt below was reconstructed for this example; it is not a verbatim generation log and does not guarantee the same output.
+- **Scope:** one illustrative run, not a benchmark and not a test of the Modelify.fit generation engine or the Agensi buyer-side skill.
 
 ## Copyable prompt
-
-This reusable prompt is reconstructed for this example. It is not a verbatim log of the test, and it does not guarantee the same output.
 
 ```text
 Use the attached garment image as the reference. Create one front-facing
@@ -33,20 +37,26 @@ in the reference. Do not change the fit to make the sleeves look tighter.
 
 Upload the source image to a tool that accepts image references, paste the prompt, and compare the result against the source at full size. Exact reproduction is not expected.
 
-## What held up and what drifted
+## Fidelity review
 
-| Check | What we saw |
-| --- | --- |
-| Body color and chest patch | The navy base and M7 patch were recognizable. No exact color match was measured. |
-| Stripe count and placement | The output retained three front stripes. They looked wider and darker than in the reference. |
-| Neckline and hem | Both remained visible. |
-| Sleeves and fit | The sleeves looked more fitted on the generated model. The illustration is not enough to verify how a real shirt fits. |
+| Attribute | Observed result | Review |
+| --- | --- | --- |
+| Body color and chest patch | Navy base and M7 patch were recognizable; no exact color match was measured. | <sub>Partially retained</sub> |
+| Stripe count and placement | Three front stripes remained, but looked wider and darker than the reference. | <sub>Needs revision</sub> |
+| Neckline and hem | Both remained visible. | <sub>Visible; inspect at full size</sub> |
+| Sleeves and fit | Sleeves looked more fitted on the generated model. The illustration cannot establish real-world fit. | <sub>Not verifiable against a real SKU</sub> |
 
-## Before using a generated catalog photo
+## Pre-publish checklist
 
-- [ ] Compare stripe count, width, spacing, and color with a real product photo.
-- [ ] Confirm the chest patch's text, size, and placement.
-- [ ] Check the neckline, sleeves, and hem for changes.
-- [ ] Reject or revise the output if it misrepresents color, fit, material, or construction.
+- [ ] Compare stripe count, width, spacing, and color against a real product photograph.
+- [ ] Confirm the chest patch text, size, and placement.
+- [ ] Check neckline, sleeve openings, and hem for changes.
+- [ ] Do not use this synthetic example to make claims about real fabric, fit, or SKU accuracy.
+- [ ] Reject or revise any output that misrepresents product color, fit, material, or construction.
 
-[Inspect side-by-side in browser](https://pixmori.github.io/Modelify-Studio/inspector.html?case=tee) · [Garment QA Checklist](../../docs/GARMENT_QA_CHECKLIST.md) · [More prompt recipes](../../prompts/README.md) · [Try Flat-Lay to Model on Modelify](https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=striped_tee_case)
+## Inspect and continue
+
+- [Open this case in Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=tee)
+- [Shared garment QA checklist](../../docs/GARMENT_QA_CHECKLIST.md)
+- [Browse prompt recipes](../../prompts/README.md)
+- [Try Modelify flat-lay-to-model workflow](https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=striped_tee_case)
