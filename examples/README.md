@@ -30,6 +30,22 @@ Synthetic flat-lay illustration to generated draft. Includes a reconstructed reu
 
 [Open the striped T-shirt case](striped-tee-catalog/README.md) · [Inspect side by side](https://pixmori.github.io/Modelify-Studio/inspector.html?case=tee)
 
+### 4. Blue striped button-down shirt
+
+**Synthetic illustrative example · Shirts**
+
+Original vector reference and conceptual on-model draft. Reviews collar, buttons, chest pockets, stripe spacing, and cuff visibility.
+
+[Open the shirt case](blue-striped-shirt/README.md)
+
+### 5. Oatmeal cable-knit sweater
+
+**Synthetic illustrative example · Knitwear**
+
+Original vector reference and conceptual on-model draft. Reviews cable structure, ribbed edges, sleeve volume, and the limits of assessing real yarn texture from illustration.
+
+[Open the knitwear case](oatmeal-cable-knit/README.md)
+
 ## Shared review tools
 
 - [Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html) — compare source and output images side by side.
