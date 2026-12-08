@@ -8,7 +8,19 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 [English](README.md) · [资源与文档](docs/) · [项目路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md)
 
-## 先看案例：一件条纹 T 恤变成模特商品图初稿
+## 先看案例：服装原图到模特商品图实测对比
+
+### 1. 驼色双排扣羊毛大衣（Modelify.fit 实测案例）
+
+| 挂拍参考图 | Modelify.fit 模特上身成图 |
+| :---: | :---: |
+| <img src="examples/camel-wool-coat/garment-hanger.jpg" width="230" alt="黑色衣架上的驼色双排扣羊毛大衣挂拍参考图" /> | <img src="examples/camel-wool-coat/on-model-output.jpg" width="230" alt="男模特在现代采光影棚中穿着驼色双排扣羊毛大衣" /> |
+
+宽戗驳领、6 粒（3×2）双排扣排布、胸前嵌线袋、下摆翻盖口袋与羊毛肌理均清晰保留；验收时需留意扣位紧度与内搭色系，若用于亚马逊纯白主图则应改选纯白影棚背景。
+
+**[查看驼色大衣完整质检报告](examples/camel-wool-coat/README.md)** · **[在 Modelify 试用外套上身方案](https://modelify.fit/solutions/outerwear-coat-on-model-generator?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=readme_zh_camel_coat)**
+
+### 2. 条纹 T 恤平铺初稿（细节跑偏复核示例）
 
 | 合成平铺参考图 | AI 生成的上身初稿 |
 | :---: | :---: |
