@@ -23,9 +23,10 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Weeks 3–6 — Garment fidelity library & first zero-key web utility
 
-- [x] Expand to 3 garment-fidelity cases covering outerwear, draped satin dress, and striped tee draft (`examples/`).
+- [x] Expand to 5 garment-fidelity cases covering outerwear, draped satin dress, striped tee, button-down shirt, and cable-knit sweater (`examples/`). The shirt and knitwear additions are explicitly synthetic vector QA illustrations, not Modelify generations.
+- [x] Publish a reusable case-study template and evidence-based review method (`examples/CASE_STUDY_TEMPLATE.md`, `docs/CASE_STUDY_METHOD.md`).
 - [x] Distill a reusable **E-commerce Apparel AI Image QA Checklist** (`docs/GARMENT_QA_CHECKLIST.md`).
-- [x] Ship 1 zero-backend, zero-API-key browser utility on GitHub Pages (`site/inspector.html`: side-by-side & split-slider **Garment Fidelity Inspector** with synchronized zoom and interactive QA checklist).
+- [x] Ship 1 zero-backend, zero-API-key browser utility on GitHub Pages (`site/inspector.html`: side-by-side & split-slider **Garment Fidelity Inspector** with synchronized zoom, interactive QA checklist, and five built-in case presets).
 - [ ] Walk 3–5 apparel merchants or designers through the workflow with their own garment photos; log exact friction points (pre-upload prep vs. output QA).
 
 **Exit criteria:** At least 3 real merchants complete the workflow with their own product photos, and real friction data determines the first CLI tool.
