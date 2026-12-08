@@ -29,9 +29,11 @@
 
 ## Fidelity review
 
+Review the garment in the order defined in the [Case Study Review Method](../docs/CASE_STUDY_METHOD.md). Use concrete observations, not unsupported accuracy percentages.
+
 | Attribute | Observed result | Review |
 | --- | --- | --- |
-| [Garment detail] | [Visible observation; avoid unsupported measurements.] | [Looks consistent / Partially retained / Needs review / Not verifiable] |
+| [Garment detail] | [Visible observation; avoid unsupported measurements.] | [Looks consistent / Partially retained / Needs review / Not verifiable / Channel-dependent] |
 
 ## Pre-publish checklist
 
@@ -43,8 +45,9 @@
 ## Inspect and continue
 
 - [Open in Garment Fidelity Inspector](INSPECTOR-URL)
-- [Shared garment QA checklist](../../docs/GARMENT_QA_CHECKLIST.md)
-- [Browse all cases](../README.md)
+- [Shared garment QA checklist](../docs/GARMENT_QA_CHECKLIST.md)
+- [Case Study Review Method](../docs/CASE_STUDY_METHOD.md)
+- [Browse all cases](README.md)
 - [Relevant Modelify workflow](MODELIFY-URL)
 
 ---
