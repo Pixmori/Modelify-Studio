@@ -40,6 +40,21 @@ The draft kept the three stripes and M7 patch, but the stripes came out wider an
 
 **[Get the images, copyable prompt, and QA checklist](examples/striped-tee-catalog/README.md)** · [Browse all four prompt recipes](prompts/README.md)
 
+## Open-source QA tools (Browser, CLI & MCP)
+
+All tools run locally with **zero API keys**:
+
+- **Browser Fidelity Inspector** — **[Launch in browser](https://pixmori.github.io/Modelify-Studio/inspector.html)** to compare source garments vs. AI outputs side-by-side with synchronized zoom (1×–4×), split slider, and an interactive QA checklist.
+- **`garment-check` CLI** ([docs](tools/garment-check/README.md)) — validate PNG/JPEG resolution, file size, aspect ratio, pure-white background compliance, and subject framing for `ai-input`, `shopify`, and `amazon` presets:
+
+  ```bash
+  pnpm install
+  pnpm --filter @modelify-studio/garment-check build
+  node tools/garment-check/dist/cli.js --preset amazon path/to/garment.jpg
+  ```
+
+- **MCP Server (`check_garment_images`)** — connect `tools/garment-check/dist/mcp.js` to Claude, Cursor, or Codex over stdio to audit local garment images directly inside your AI IDE.
+
 ## What you'll find here
 
 - **Fashion photography resources** — practical guides, visual references, and quality checklists for fashion and e-commerce imagery.

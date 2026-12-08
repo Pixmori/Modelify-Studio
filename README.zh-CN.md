@@ -40,6 +40,21 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 **[获取原图、可复制提示词和质检清单](examples/striped-tee-catalog/README.md)** · [查看 4 套提示词](prompts/README.md)
 
+## 开源质检工具（浏览器、CLI 与 MCP）
+
+以下工具均在本地运行，**无需任何 API Key**：
+
+- **在线服装保真并排质检器** — **[直接在浏览器打开](https://pixmori.github.io/Modelify-Studio/inspector.html)**，拖入原图与 AI 成图即可 1×–4× 同步缩放对比、左右滑块切换并填写 6 项上架验收清单。
+- **`garment-check` CLI**（[使用文档](tools/garment-check/README.md)）— 本地批量检测 PNG/JPEG 服装图的分辨率、文件体积、长宽比、亚马逊纯白底边界占比与主体占幅（支持 `ai-input` / `shopify` / `amazon` 预设）：
+
+  ```bash
+  pnpm install
+  pnpm --filter @modelify-studio/garment-check build
+  node tools/garment-check/dist/cli.js --preset amazon path/to/garment.jpg
+  ```
+
+- **MCP Server（`check_garment_images`）** — 将 `tools/garment-check/dist/mcp.js` 接入 Claude、Cursor 或 Codex，即可在 AI IDE 中直接调用质检工具。
+
 ## 这里有什么？
 
 - **时尚摄影资源：** 面向服装和电商视觉的实用指南、参考素材和质量检查清单。
