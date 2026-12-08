@@ -40,7 +40,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Weeks 11–12 — Ecosystem distribution & 90-day review
 
-- [ ] Package the validated `tools/` utility as a lightweight **MCP Server / Agent Skill** for e-commerce apparel image checks and preparation, and submit it to relevant community directories.
+- [x] Package the validated `tools/` utility as a lightweight **MCP Server** (`tools/garment-check/src/mcp.ts`, exposing `check_garment_images`) for AI IDEs and submit it to relevant community directories.
 - [ ] Review 90-day funnel metrics by `utm_content` (cases vs. web utility vs. CLI vs. MCP): visits → signups → first successful generation → paid conversion.
 - [ ] Prune low-impact formats and double down on the highest-converting resource type for the next quarter.
 

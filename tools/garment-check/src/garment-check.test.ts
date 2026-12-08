@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { PNG } from "pngjs";
 import { analyzeImageBuffer } from "./index.js";
+import { runCheckTool } from "./mcp.js";
 
 function makeSolidPng(width: number, height: number, bg: [number, number, number], box?: [number, number, number]): Buffer {
   const png = new PNG({ width, height });
@@ -56,4 +57,13 @@ test("analyzes real example JPEG in repository", () => {
   assert.equal(report.format, "jpeg");
   assert.equal(report.width, 768);
   assert.equal(report.height, 1024);
+});
+
+test("MCP runCheckTool summarizes directory results", () => {
+  const sampleDir = path.resolve("../../examples/camel-wool-coat");
+  const summary = runCheckTool([sampleDir], "ai-input");
+  assert.equal(summary.total, 2);
+  assert.equal(summary.passedCount, 2);
+  assert.equal(summary.failedCount, 0);
+  assert.ok(summary.nextStep.includes("utm_content=mcp_garment_check"));
 });

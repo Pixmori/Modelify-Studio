@@ -33,6 +33,21 @@ pnpm --filter @modelify-studio/garment-check exec garment-check --preset amazon 
 | `shopify` | 800 px (1500 px recommended) | No | 30% |
 | `amazon` | 1000 px (1600 px recommended) | Yes (border >= 85% white) | 75% |
 
+## MCP Server (Claude / Cursor / Codex)
+
+`garment-check` also ships a stdio MCP server exposing the `check_garment_images` tool:
+
+```json
+{
+  "mcpServers": {
+    "modelify-garment-check": {
+      "command": "node",
+      "args": ["/absolute/path/to/Modelify-Studio/tools/garment-check/dist/mcp.js"]
+    }
+  }
+}
+```
+
 ## Tests
 
 ```bash
