@@ -1,13 +1,47 @@
-# Examples
+# Examples and case studies
 
-This directory contains practical, reproducible examples for AI fashion photography and e-commerce workflows.
+This directory contains visual case studies for AI fashion photography and e-commerce image workflows. Each case uses the same review structure: source and output, workflow provenance, garment-specific fidelity observations, limitations, and a pre-publish checklist.
 
-- [Double-breasted camel wool coat (Modelify.fit showcase)](camel-wool-coat/README.md): hanger reference, Modelify.fit full-body output, button/lapel fidelity notes, and outerwear QA checklist.
-- [Burgundy satin cowl-neck slip dress (Modelify.fit showcase)](burgundy-satin-dress/README.md): hanger reference, Modelify.fit editorial walk output, satin sheen & strap occlusion notes.
-- [Striped T-shirt catalog draft](striped-tee-catalog/README.md): synthetic reference, actual output, copyable prompt, and quality checklist.
+## Published cases
 
-> **Interactive QA:** Open any case in the browser-based **[Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html)** or review the shared **[E-commerce Apparel AI Image QA Checklist](../docs/GARMENT_QA_CHECKLIST.md)**.
+### 1. Double-breasted camel wool coat
 
-Examples may include image preparation, catalog workflows, Shopify-related demonstrations, or Modelify integrations when the relevant interface is officially documented and verified.
+**Modelify.fit showcase · Outerwear**
 
-Do not commit secrets, private customer assets, or speculative API calls. Each example must include setup steps, expected output, and a note describing what has actually been tested.
+Hanger reference to full-body on-model catalog image. Reviews lapel shape, six-button layout, pocket placement, wool texture, styling changes, and background suitability.
+
+[Open the camel coat case](camel-wool-coat/README.md) · [Inspect side by side](https://pixmori.github.io/Modelify-Studio/inspector.html?case=coat)
+
+### 2. Burgundy satin cowl-neck slip dress
+
+**Modelify.fit showcase · Dresses**
+
+Hanger reference to editorial walking image. Reviews satin sheen, cowl-neck drape, strap occlusion, silhouette changes, and background suitability.
+
+[Open the satin dress case](burgundy-satin-dress/README.md) · [Inspect side by side](https://pixmori.github.io/Modelify-Studio/inspector.html?case=dress)
+
+### 3. Striped T-shirt catalog draft
+
+**Synthetic illustrative example · Tops**
+
+Synthetic flat-lay illustration to generated draft. Includes a reconstructed reusable prompt and explicitly separates illustrative observations from real-SKU fit or material claims.
+
+[Open the striped T-shirt case](striped-tee-catalog/README.md) · [Inspect side by side](https://pixmori.github.io/Modelify-Studio/inspector.html?case=tee)
+
+## Shared review tools
+
+- [Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html) — compare source and output images side by side.
+- [E-commerce Apparel AI Image QA Checklist](../docs/GARMENT_QA_CHECKLIST.md) — shared publishing checks.
+
+## Case study publishing standard
+
+Every new case should:
+
+1. State whether it is a real Modelify.fit showcase, a third-party tool demonstration, or a synthetic illustration.
+2. Include the original reference and generated output with dimensions and downloadable files where licensing permits.
+3. Record only known workflow settings; label missing settings as not recorded.
+4. Separate visible observations from measured claims and unverified assumptions.
+5. Include garment-specific fidelity checks, limitations, and a pre-publish checklist.
+6. Link to the relevant Inspector view and a useful Modelify entry point where appropriate.
+
+Do not present synthetic examples as real customer products, claim a generation tool was used when it was not recorded, or invent prompts/settings after the fact.
