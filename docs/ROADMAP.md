@@ -17,13 +17,15 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 - [x] Run real garments end-to-end on Modelify.fit (`examples/camel-wool-coat/` & `examples/burgundy-satin-dress/`), documenting observed fidelity and QA checks.
 - [x] Feature the real Modelify.fit before-and-after cases on `README.md` / `README.zh-CN.md` and the GitHub Pages showcase (`site/index.html`).
 - [ ] Verify the end-to-end `utm_content` → signup → `first_generation_completed` attribution path on Modelify.fit (including consent-banner edge cases).
-- [ ] Update GitHub repository Topics and Social Preview image, then distribute the real case in targeted e-commerce & developer channels.
+- [x] Complete GitHub repository Topics and Social Preview image.
+- [ ] Distribute the real cases in targeted e-commerce and developer channels, then record referral and activation results.
 
 **Exit criteria:** Visitors can inspect input/output fidelity in 30 seconds, download sample assets, and land on the matching Modelify.fit scenario with distinct `utm_content` tracking.
 
 ## Weeks 3–6 — Garment fidelity library & first zero-key web utility
 
 - [x] Expand to 5 garment-fidelity cases covering outerwear, draped satin dress, striped tee, button-down shirt, and cable-knit sweater (`examples/`). The shirt and knitwear additions are explicitly synthetic vector QA illustrations, not Modelify generations.
+- [x] Publish a responsive visual case gallery on GitHub Pages with category and provenance filters (`site/index.html`); distinguish two Modelify.fit showcases from three synthetic QA examples.
 - [x] Publish a reusable case-study template and evidence-based review method (`examples/CASE_STUDY_TEMPLATE.md`, `docs/CASE_STUDY_METHOD.md`).
 - [x] Distill a reusable **E-commerce Apparel AI Image QA Checklist** (`docs/GARMENT_QA_CHECKLIST.md`).
 - [x] Ship 1 zero-backend, zero-API-key browser utility on GitHub Pages (`site/inspector.html`: side-by-side & split-slider **Garment Fidelity Inspector** with synchronized zoom, interactive QA checklist, and five built-in case presets).
@@ -35,11 +37,13 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 - [x] Build and publish 1 focused, tested CLI utility under `tools/` (`tools/garment-check`: Amazon/Shopify/AI-input resolution, file size, aspect ratio, pure-white background, and framing validation with zero API keys).
 - [x] Include automated tests (`pnpm --filter @modelify-studio/garment-check test`), sample inputs, and CLI usage docs.
-- [ ] Cut a tagged GitHub Release (`v0.2`) and cross-link tools and examples with dedicated `utm_content` tags.
+- [x] Publish tagged GitHub Release `v0.2.0` and cross-link tools and examples with dedicated `utm_content` tags.
 
 **Exit criteria:** Developers can run the CLI in one command with zero API keys and passing tests; tool output links naturally to the next workflow step.
 
 ## Weeks 11–12 — Ecosystem distribution & 90-day review
+
+- [x] Publish `v0.2.0` and complete the five-case visual gallery on GitHub Pages. The remaining priority is now distribution, first-generation attribution, and evidence from real merchant workflows.
 
 - [x] Package the validated `tools/` utility as a lightweight **MCP Server** (`tools/garment-check/src/mcp.ts`, exposing `check_garment_images`) for AI IDEs and submit it to relevant community directories.
 - [ ] Review 90-day funnel metrics by `utm_content` (cases vs. web utility vs. CLI vs. MCP): visits → signups → first successful generation → paid conversion.
@@ -50,6 +54,13 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 - Building an independent hosted AI image-generation engine or multi-provider orchestration backend.
 - Reimplementing Modelify's user accounts, job queues, billing/credits system, or paid workspace.
 - Shipping speculative SDKs or API examples before corresponding public Modelify interfaces exist.
+
+## Current maintenance notes
+
+- Keep dependency updates flowing through Dependabot; merge only after CI passes. Next.js `16.5.0` was merged after the repository CI passed.
+- The mirror workflow succeeds on main, but a Dependabot branch run failed credential validation because repository secrets are not exposed to Dependabot-triggered workflows. The workflow now skips mirror jobs for `dependabot[bot]`; ordinary branch and main mirror runs continue normally. Never print or commit token values.
+- Older merged feature branches remain on the remote and can be pruned when branch-deletion access is available.
+- The `v0.2.0` release notes should be refreshed to reflect the current five-case library; the published release currently describes the earlier three-case state.
 
 ## Release principle
 

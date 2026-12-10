@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   mirror:
+    if: github.actor != 'dependabot[bot]'
     name: Sync GitHub to Gitee and GitLab
     runs-on: ubuntu-latest
     timeout-minutes: 20
