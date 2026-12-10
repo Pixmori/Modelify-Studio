@@ -40,21 +40,21 @@ The draft kept the three stripes and M7 patch, but the stripes came out wider an
 
 **[Get the images, copyable prompt, and QA checklist](examples/striped-tee-catalog/README.md)** · [Browse all four prompt recipes](prompts/README.md)
 
-### 4. Blue striped button-down shirt (synthetic QA illustration)
+### 4. Blue striped button-down shirt (synthetic photo QA example)
 
 | Synthetic garment reference | Conceptual on-model draft |
 | :---: | :---: |
-| <img src="examples/blue-striped-shirt/garment-reference.svg" width="230" alt="Synthetic pale-blue striped button-down shirt reference illustration" /> | <img src="examples/blue-striped-shirt/on-model-draft.svg" width="230" alt="Stylized model wearing a pale-blue striped button-down shirt" /> |
+| <img src="examples/blue-striped-shirt/garment-reference.webp" width="230" alt="Synthetic pale-blue striped button-down shirt reference illustration" /> | <img src="examples/blue-striped-shirt/on-model-output.webp" width="230" alt="Stylized model wearing a pale-blue striped button-down shirt" /> |
 
-A teaching example for collar points, button count, chest pockets, stripe spacing, and cuff visibility. These are hand-authored SVG illustrations, not photographs or Modelify generations.
+A teaching example for collar points, button count, chest pockets, stripe spacing, and cuff visibility. These are AI-created photographic teaching examples, not real SKU photos, customer results, or Modelify.fit generations.
 
 **[Read the shirt QA case](examples/blue-striped-shirt/README.md)** · **[Open in Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=shirt)**
 
-### 5. Oatmeal cable-knit sweater (synthetic QA illustration)
+### 5. Oatmeal cable-knit sweater (synthetic photo QA example)
 
 | Synthetic garment reference | Conceptual on-model draft |
 | :---: | :---: |
-| <img src="examples/oatmeal-cable-knit/garment-reference.svg" width="230" alt="Synthetic oatmeal cable-knit sweater reference illustration" /> | <img src="examples/oatmeal-cable-knit/on-model-draft.svg" width="230" alt="Stylized model wearing an oatmeal cable-knit sweater" /> |
+| <img src="examples/oatmeal-cable-knit/garment-reference.webp" width="230" alt="Synthetic oatmeal cable-knit sweater reference illustration" /> | <img src="examples/oatmeal-cable-knit/on-model-output.webp" width="230" alt="Stylized model wearing an oatmeal cable-knit sweater" /> |
 
 A teaching example for cable structure, ribbed collar/cuffs/hem, sleeve volume, and the limits of judging yarn texture from generated imagery.
 

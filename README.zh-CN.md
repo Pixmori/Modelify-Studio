@@ -40,21 +40,21 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 **[获取原图、可复制提示词和质检清单](examples/striped-tee-catalog/README.md)** · [查看 4 套提示词](prompts/README.md)
 
-### 4. 蓝色条纹衬衫（合成质检示例）
+### 4. 蓝色条纹衬衫（合成摄影质检示例）
 
 | 合成服装参考图 | 概念模特上身稿 |
 | :---: | :---: |
-| <img src="examples/blue-striped-shirt/garment-reference.svg" width="230" alt="浅蓝色竖条纹衬衫合成参考示意图" /> | <img src="examples/blue-striped-shirt/on-model-draft.svg" width="230" alt="模特穿着浅蓝色竖条纹衬衫的风格化示意图" /> |
+| <img src="examples/blue-striped-shirt/garment-reference.webp" width="230" alt="浅蓝色竖条纹衬衫合成参考示意图" /> | <img src="examples/blue-striped-shirt/on-model-output.webp" width="230" alt="模特穿着浅蓝色竖条纹衬衫的风格化示意图" /> |
 
-用于练习领尖、纽扣数量、双胸袋、条纹间距和袖口检查。图片为手工绘制的 SVG 教学示意，不是实拍照片，也不是 Modelify 生成结果。
+用于练习领尖、纽扣数量、双胸袋、条纹间距和袖口检查。图片为 AI 生成的摄影风格教学素材，不是真实 SKU 照片、客户案例或 Modelify.fit 生成结果。
 
 **[查看衬衫质检案例](examples/blue-striped-shirt/README.md)** · **[在质检器中打开](https://pixmori.github.io/Modelify-Studio/inspector.html?case=shirt)**
 
-### 5. 燕麦色麻花针织衫（合成质检示例）
+### 5. 燕麦色麻花针织衫（合成摄影质检示例）
 
 | 合成服装参考图 | 概念模特上身稿 |
 | :---: | :---: |
-| <img src="examples/oatmeal-cable-knit/garment-reference.svg" width="230" alt="燕麦色麻花针织衫合成参考示意图" /> | <img src="examples/oatmeal-cable-knit/on-model-draft.svg" width="230" alt="模特穿着燕麦色麻花针织衫的风格化示意图" /> |
+| <img src="examples/oatmeal-cable-knit/garment-reference.webp" width="230" alt="燕麦色麻花针织衫合成参考示意图" /> | <img src="examples/oatmeal-cable-knit/on-model-output.webp" width="230" alt="模特穿着燕麦色麻花针织衫的风格化示意图" /> |
 
 用于练习麻花纹理结构、领口袖口下摆罗纹、袖型宽度，以及矢量示意图无法判断真实纱线质感的局限。
 
