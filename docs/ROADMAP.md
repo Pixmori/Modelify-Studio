@@ -58,7 +58,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 ## Current maintenance notes
 
 - Keep dependency updates flowing through Dependabot; merge only after CI passes. Next.js `16.5.0` was merged after the repository CI passed.
-- The repository mirror workflow currently has a credential-validation failure. Check the configured `GITEE_TOKEN` and `GITLAB_TOKEN` repository secrets in GitHub Actions settings, then rerun the mirror workflow. Never print or commit token values.
+- The mirror workflow succeeds on main, but a Dependabot branch run failed credential validation because repository secrets are not exposed to Dependabot-triggered workflows. The workflow now skips mirror jobs for `dependabot[bot]`; ordinary branch and main mirror runs continue normally. Never print or commit token values.
 - Older merged feature branches remain on the remote and can be pruned when branch-deletion access is available.
 - The `v0.2.0` release notes should be refreshed to reflect the current five-case library; the published release currently describes the earlier three-case state.
 
