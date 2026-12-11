@@ -24,7 +24,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Weeks 3–6 — Garment fidelity library & first zero-key web utility
 
-- [x] Expand to 5 garment-fidelity cases covering outerwear, draped satin dress, striped tee, button-down shirt, and cable-knit sweater (`examples/`). The shirt and knitwear additions are explicitly synthetic vector QA illustrations, not Modelify generations.
+- [x] Expand to 5 garment-fidelity cases covering outerwear, draped satin dress, striped tee, button-down shirt, and cable-knit sweater (`examples/`). The shirt and knitwear additions are explicitly AI-created photorealistic synthetic QA teaching images, not Modelify generations.
 - [x] Publish a responsive visual case gallery on GitHub Pages with category and provenance filters (`site/index.html`); distinguish two Modelify.fit showcases from three synthetic QA examples.
 - [x] Publish a reusable case-study template and evidence-based review method (`examples/CASE_STUDY_TEMPLATE.md`, `docs/CASE_STUDY_METHOD.md`).
 - [x] Distill a reusable **E-commerce Apparel AI Image QA Checklist** (`docs/GARMENT_QA_CHECKLIST.md`).
@@ -59,8 +59,8 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 - Keep dependency updates flowing through Dependabot; merge only after CI passes. Next.js `16.5.0` was merged after the repository CI passed.
 - The mirror workflow succeeds on main, but a Dependabot branch run failed credential validation because repository secrets are not exposed to Dependabot-triggered workflows. The workflow now skips mirror jobs for `dependabot[bot]`; ordinary branch and main mirror runs continue normally. Never print or commit token values.
-- Older merged feature branches remain on the remote and can be pruned when branch-deletion access is available.
-- The `v0.2.0` release notes should be refreshed to reflect the current five-case library; the published release currently describes the earlier three-case state.
+- Older merged feature branches remain on the remote; prune them when branch-deletion access is available.
+- The `v0.2.0` release notes should be refreshed to reflect the current five-case library; the published release currently describes the earlier three-case state; refresh it to list all five cases and distinguish the two real Modelify.fit showcases from three synthetic QA teaching examples.
 
 ## Release principle
 
