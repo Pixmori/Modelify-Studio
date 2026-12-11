@@ -34,7 +34,7 @@ Synthetic flat-lay illustration to generated draft. Includes a reconstructed reu
 
 **Synthetic illustrative example · Shirts**
 
-Original vector reference and conceptual on-model draft. Reviews collar, buttons, chest pockets, stripe spacing, and cuff visibility.
+AI-created photographic teaching images. Reviews collar, buttons, chest pockets, stripe spacing, and cuff visibility; not a real SKU or Modelify.fit output.
 
 [Open the shirt case](blue-striped-shirt/README.md)
 
@@ -42,7 +42,7 @@ Original vector reference and conceptual on-model draft. Reviews collar, buttons
 
 **Synthetic illustrative example · Knitwear**
 
-Original vector reference and conceptual on-model draft. Reviews cable structure, ribbed edges, sleeve volume, and the limits of assessing real yarn texture from illustration.
+AI-created photographic teaching images. Reviews cable structure, ribbed edges, sleeve volume, and the limits of assessing real yarn texture from generated imagery; not a Modelify.fit output.
 
 [Open the knitwear case](oatmeal-cable-knit/README.md)
 
