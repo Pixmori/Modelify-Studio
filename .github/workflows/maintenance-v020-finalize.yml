@@ -52,7 +52,7 @@ jobs:
 
           for branch in "${branches[@]}"; do
             echo "Checking refs/heads/$branch"
-            if gh api "repos/${GITHUB_REPOSITORY}/branches/$branch" >/dev/null 2>&1; then
+            if gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/$branch" >/dev/null 2>&1; then
               gh api --method DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/$branch"
               echo "Deleted $branch"
             else
