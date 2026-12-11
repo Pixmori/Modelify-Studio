@@ -6,10 +6,10 @@ This case uses AI-created photorealistic teaching images to demonstrate how to r
 
 ## Before and after
 
-| Synthetic garment reference | Illustrative on-model draft |
+| Synthetic garment reference | Synthetic on-model photo |
 | :---: | :---: |
-| <img src="garment-reference.webp" width="300" alt="Synthetic flat-lay illustration of a pale blue striped button-down shirt with pointed collar and two chest pockets" /> | <img src="on-model-output.webp" width="300" alt="Stylized model illustration wearing a pale blue striped button-down shirt" /> |
-| [Open source SVG](garment-reference.webp) · 900 × 1100 | [Open draft SVG](on-model-output.webp) · 900 × 1100 |
+| <img src="garment-reference.webp" width="300" alt="Synthetic flat-lay photo of a pale blue striped button-down shirt with pointed collar and two chest pockets" /> | <img src="on-model-output.webp" width="300" alt="Synthetic catalog photo of a model wearing a pale blue striped button-down shirt" /> |
+| [Open garment reference photo](garment-reference.webp) · WebP | [Open on-model photo](on-model-output.webp) · 900 × 1100 |
 
 ## Workflow and source notes
 
@@ -24,10 +24,10 @@ This case uses AI-created photorealistic teaching images to demonstrate how to r
 | Attribute | Observed result | Review |
 | --- | --- | --- |
 | Collar shape | The pointed collar remains recognizable, but the on-model collar opening is more stylized and less sharply defined. | <sub>Partially retained</sub> |
-| Button count | The reference shows six buttons; the draft only clearly shows four. | <sub>Needs review</sub> |
+| Button count | The reference shows six buttons; the synthetic on-model photo only clearly shows four. | <sub>Needs review</sub> |
 | Chest pockets | Two pockets are present in the reference but are not clearly reproduced in the draft. | <sub>Needs review</sub> |
-| Stripe count and spacing | The draft retains a vertical stripe treatment, but spacing and line weight differ from the reference. | <sub>Partially retained</sub> |
-| Sleeve and cuff details | Sleeve proportions are simplified and cuffs are not clearly represented. | <sub>Not verifiable</sub> |
+| Stripe count and spacing | The on-model photo retains a vertical stripe treatment, but spacing and line weight differ from the reference. | <sub>Partially retained</sub> |
+| Sleeve and cuff details | Sleeve and cuff details should be checked against the reference at full resolution. | <sub>Not verifiable</sub> |
 | Color | Both use a pale blue base; no measured color comparison was performed. | <sub>Looks visually similar; not measured</sub> |
 
 ## Pre-publish checklist
