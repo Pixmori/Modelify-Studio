@@ -1,0 +1,24 @@
+name: Refresh published v0.2.0 release notes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/refresh-v020-release-links.yml
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh published release description
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit v0.2.0 \
+            --title "v0.2.0 — Garment Fidelity Tools & Five Case Studies" \
+            --notes-file docs/releases/v0.2.0.md
