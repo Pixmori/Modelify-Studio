@@ -6,10 +6,10 @@ This case uses AI-created photorealistic teaching images to demonstrate knitwear
 
 ## Before and after
 
-| Synthetic garment reference | Illustrative on-model draft |
+| Synthetic garment reference | Synthetic on-model photo |
 | :---: | :---: |
-| <img src="garment-reference.webp" width="300" alt="Synthetic flat-lay illustration of an oatmeal cable-knit sweater with crew neck and ribbed edges" /> | <img src="on-model-output.webp" width="300" alt="Stylized model illustration wearing an oatmeal cable-knit sweater" /> |
-| [Open source SVG](garment-reference.webp) · 900 × 1100 | [Open draft SVG](on-model-output.webp) · 900 × 1100 |
+| <img src="garment-reference.webp" width="300" alt="Synthetic flat-lay photo of an oatmeal cable-knit sweater with crew neck and ribbed edges" /> | <img src="on-model-output.webp" width="300" alt="Synthetic catalog photo of a model wearing an oatmeal cable-knit sweater" /> |
+| [Open garment reference photo](garment-reference.webp) · WebP | [Open on-model photo](on-model-output.webp) · 900 × 1100 |
 
 ## Workflow and source notes
 
@@ -23,12 +23,12 @@ This case uses AI-created photorealistic teaching images to demonstrate knitwear
 
 | Attribute | Observed result | Review |
 | --- | --- | --- |
-| Cable-knit structure | The source has two prominent cable columns and a center rib; the draft reduces this to simplified, less-defined lines. | <sub>Partially retained</sub> |
-| Stitch density | Individual stitches are not represented in either illustration at a measurable scale. | <sub>Not verifiable</sub> |
+| Cable-knit structure | The source has two prominent cable columns and a center rib; the synthetic on-model photo reduces this to simplified, less-defined lines. | <sub>Partially retained</sub> |
+| Stitch density | Individual stitches cannot be assessed reliably without a higher-resolution textile reference. | <sub>Not verifiable</sub> |
 | Neckline | The crew neck remains recognizable, but the ribbed collar depth is simplified. | <sub>Partially retained</sub> |
 | Cuffs and hem | Ribbed edges are visible in the source; the draft does not clearly retain their rib structure. | <sub>Needs review</sub> |
 | Sleeve volume | The draft sleeves appear narrower than the source silhouette. | <sub>Needs review</sub> |
-| Yarn texture | The flat vector artwork cannot represent fiber halo, pilling, or real yarn texture. | <sub>Not verifiable</sub> |
+| Yarn texture | A generated catalog image cannot establish fiber halo, pilling, yarn composition, or real hand-feel. | <sub>Not verifiable</sub> |
 
 ## Pre-publish checklist
 
