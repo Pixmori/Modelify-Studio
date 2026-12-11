@@ -38,6 +38,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 - [x] Build and publish 1 focused, tested CLI utility under `tools/` (`tools/garment-check`: Amazon/Shopify/AI-input resolution, file size, aspect ratio, pure-white background, and framing validation with zero API keys).
 - [x] Include automated tests (`pnpm --filter @modelify-studio/garment-check test`), sample inputs, and CLI usage docs.
 - [x] Publish tagged GitHub Release `v0.2.0` and cross-link tools and examples with dedicated `utm_content` tags.
+- [x] Add refreshed five-case release notes at [`docs/releases/v0.2.0.md`](releases/v0.2.0.md); the existing GitHub Release description still needs to be manually replaced with this canonical copy.
 
 **Exit criteria:** Developers can run the CLI in one command with zero API keys and passing tests; tool output links naturally to the next workflow step.
 
@@ -59,8 +60,8 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 - Keep dependency updates flowing through Dependabot; merge only after CI passes. Next.js `16.5.0` was merged after the repository CI passed.
 - The mirror workflow succeeds on main, but a Dependabot branch run failed credential validation because repository secrets are not exposed to Dependabot-triggered workflows. The workflow now skips mirror jobs for `dependabot[bot]`; ordinary branch and main mirror runs continue normally. Never print or commit token values.
-- Older merged feature branches remain on the remote; prune them when branch-deletion access is available.
-- The `v0.2.0` release notes should be refreshed to reflect the current five-case library; the published release currently describes the earlier three-case state; refresh it to list all five cases and distinguish the two real Modelify.fit showcases from three synthetic QA teaching examples.
+- Older merged feature branches remain on the remote; prune them when branch-deletion access is available. The currently listed stale refs are `chore/remove-unused-case-svg`, `docs/add-v020-release-notes`, `docs/chinese-readme-photo-copy`, `docs/readme-release-and-case-copy`, `docs/refresh-current-case-count-and-roadmap`, `docs/refresh-photo-case-copy`, `docs/update-readme-photo-assets`, `fix/pages-unique-artifact-name`, `fix/showcase-real-photo-assets`, and `growth/inspector-seo-cleanup`. Keep `main`; verify each branch is no longer needed before deletion.
+- The canonical five-case release copy is now maintained at [`docs/releases/v0.2.0.md`](releases/v0.2.0.md). The published GitHub Release description remains stale (three cases) and must be updated separately; this repository connection cannot edit an existing Release.
 
 ## Release principle
 
