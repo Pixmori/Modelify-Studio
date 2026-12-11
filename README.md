@@ -42,9 +42,9 @@ The draft kept the three stripes and M7 patch, but the stripes came out wider an
 
 ### 4. Blue striped button-down shirt (synthetic photo QA example)
 
-| Synthetic garment reference | Conceptual on-model draft |
+| Synthetic garment reference | Synthetic on-model photo |
 | :---: | :---: |
-| <img src="examples/blue-striped-shirt/garment-reference.webp" width="230" alt="Synthetic pale-blue striped button-down shirt reference illustration" /> | <img src="examples/blue-striped-shirt/on-model-output.webp" width="230" alt="Stylized model wearing a pale-blue striped button-down shirt" /> |
+| <img src="examples/blue-striped-shirt/garment-reference.webp" width="230" alt="AI-generated synthetic pale-blue striped button-down shirt flat-lay photo" /> | <img src="examples/blue-striped-shirt/on-model-output.webp" width="230" alt="AI-generated synthetic catalog photo of a model wearing a pale-blue striped button-down shirt" /> |
 
 A teaching example for collar points, button count, chest pockets, stripe spacing, and cuff visibility. These are AI-created photographic teaching examples, not real SKU photos, customer results, or Modelify.fit generations.
 
@@ -54,9 +54,9 @@ A teaching example for collar points, button count, chest pockets, stripe spacin
 
 | Synthetic garment reference | Conceptual on-model draft |
 | :---: | :---: |
-| <img src="examples/oatmeal-cable-knit/garment-reference.webp" width="230" alt="Synthetic oatmeal cable-knit sweater reference illustration" /> | <img src="examples/oatmeal-cable-knit/on-model-output.webp" width="230" alt="Stylized model wearing an oatmeal cable-knit sweater" /> |
+| <img src="examples/oatmeal-cable-knit/garment-reference.webp" width="230" alt="AI-generated synthetic oatmeal cable-knit sweater flat-lay photo" /> | <img src="examples/oatmeal-cable-knit/on-model-output.webp" width="230" alt="AI-generated synthetic catalog photo of a model wearing an oatmeal cable-knit sweater" /> |
 
-A teaching example for cable structure, ribbed collar/cuffs/hem, sleeve volume, and the limits of judging yarn texture from generated imagery.
+A teaching example for cable structure, ribbed collar/cuffs/hem, sleeve volume, and the limits of judging yarn texture from generated imagery. These are AI-created teaching images, not real SKU photos, customer results, or Modelify.fit generations.
 
 **[Read the knitwear QA case](examples/oatmeal-cable-knit/README.md)** · **[Open in Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=knitwear)**
 
