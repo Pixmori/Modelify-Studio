@@ -6,7 +6,7 @@ Modelify Studio is the open-source growth and developer-resource project around 
 
 > **Important:** Modelify.fit is the core product. Modelify Studio is not a second image-generation SaaS and does not aim to rebuild Modelify's hosted generation engine, model library, job infrastructure, or paid product features.
 
-[简体中文](README.zh-CN.md) · [Resources](docs/) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Resources](docs/) · [Release notes](docs/releases/v0.2.0.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 ## Start here: garment case studies and fidelity reviews
 
@@ -34,11 +34,11 @@ Liquid satin sheen, cowl neckline folds, and midi bias-cut hem translated cleanl
 
 | Synthetic flat-lay reference | AI-generated on-model draft |
 | :---: | :---: |
-| <img src="examples/striped-tee-catalog/garment-reference.png" width="230" alt="Navy flat-lay T-shirt illustration with three orange stripes and an M7 patch" /> | <img src="examples/striped-tee-catalog/on-model-draft.jpg" width="230" alt="AI-generated model wearing a navy T-shirt with three orange stripes and an M7 patch" /> |
+| <img src="examples/striped-tee-catalog/garment-reference.png" width="230" alt="Synthetic flat-lay photo of a navy T-shirt with three orange stripes and an M7 patch" /> | <img src="examples/striped-tee-catalog/on-model-draft.jpg" width="230" alt="AI-generated model wearing a navy T-shirt with three orange stripes and an M7 patch" /> |
 
 The draft kept the three stripes and M7 patch, but the stripes came out wider and darker, and the sleeves looked tighter. Use it as a catalog draft, not as evidence of exact product fit.
 
-**[Get the images, copyable prompt, and QA checklist](examples/striped-tee-catalog/README.md)** · [Browse all four prompt recipes](prompts/README.md)
+**[Get the images, copyable prompt, and QA checklist](examples/striped-tee-catalog/README.md)** · [Browse prompt recipes](prompts/README.md)
 
 ### 4. Blue striped button-down shirt (synthetic photo QA example)
 
@@ -52,7 +52,7 @@ A teaching example for collar points, button count, chest pockets, stripe spacin
 
 ### 5. Oatmeal cable-knit sweater (synthetic photo QA example)
 
-| Synthetic garment reference | Conceptual on-model draft |
+| Synthetic garment reference | Synthetic on-model photo |
 | :---: | :---: |
 | <img src="examples/oatmeal-cable-knit/garment-reference.webp" width="230" alt="AI-generated synthetic oatmeal cable-knit sweater flat-lay photo" /> | <img src="examples/oatmeal-cable-knit/on-model-output.webp" width="230" alt="AI-generated synthetic catalog photo of a model wearing an oatmeal cable-knit sweater" /> |
 
