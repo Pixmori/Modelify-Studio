@@ -1,0 +1,76 @@
+name: Finalize v0.2.0 release and prune merged branches
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/maintenance-v020-finalize.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finalize-v020-maintenance
+  cancel-in-progress: false
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Update published v0.2.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit v0.2.0 \
+            --title "v0.2.0 — Garment Fidelity Tools & Five Case Studies" \
+            --notes-file docs/releases/v0.2.0.md
+
+      - name: Delete merged historical branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branches=(
+            "chore/remove-unused-case-svg"
+            "docs/add-v020-release-notes"
+            "docs/chinese-readme-photo-copy"
+            "docs/readme-release-and-case-copy"
+            "docs/refresh-current-case-count-and-roadmap"
+            "docs/refresh-photo-case-copy"
+            "docs/roadmap-maintenance-status"
+            "docs/update-readme-photo-assets"
+            "fix/pages-unique-artifact-name"
+            "fix/showcase-real-photo-assets"
+            "growth/inspector-seo-cleanup"
+            "chore/finalize-v020-release-and-branches"
+          )
+
+          for branch in "${branches[@]}"; do
+            echo "Checking refs/heads/$branch"
+            if gh api "repos/${GITHUB_REPOSITORY}/branches/$branch" >/dev/null 2>&1; then
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/$branch"
+              echo "Deleted $branch"
+            else
+              echo "Already absent: $branch"
+            fi
+          done
+
+          # Guardrail: main must still exist after pruning.
+          gh api "repos/${GITHUB_REPOSITORY}/branches/main" >/dev/null
+          echo "Verified: main remains."
+
+      - name: Remove this one-time maintenance workflow
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file_sha="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.github/workflows/maintenance-v020-finalize.yml" --jq .sha)"
+          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/contents/.github/workflows/maintenance-v020-finalize.yml" \
+            -f message="chore: remove one-time v0.2.0 maintenance workflow" \
+            -f sha="$file_sha" \
+            -f branch="main"
