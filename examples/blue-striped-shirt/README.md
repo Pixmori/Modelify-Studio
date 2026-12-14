@@ -1,6 +1,6 @@
 # Case study: blue striped button-down shirt
 
-<sub>**Case type:** synthetic illustrative example · **Workflow:** synthetic flat-lay photo → synthetic on-model catalog photo · **Category:** shirts</sub>
+<sub>**Case type:** synthetic photo teaching example · **Workflow:** synthetic flat-lay photo → synthetic on-model catalog photo · **Category:** shirts</sub>
 
 This case uses AI-created photorealistic teaching images to demonstrate how to review a striped button-down shirt. It is not a real SKU, a customer result, or a Modelify.fit generation.
 
