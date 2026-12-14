@@ -2,7 +2,7 @@
 
 <sub>**Case type:** [Modelify.fit showcase / third-party tool demo / synthetic example] · **Workflow:** [source] → [output] · **Category:** [garment category]</sub>
 
-[One or two sentences describing the use case. State clearly whether the input is a real product photograph or a synthetic illustration.]
+[One or two sentences describing the use case. State clearly whether the input is a real product photograph, a synthetic illustration, or an AI-created synthetic photo.]
 
 ## Before and after
 
