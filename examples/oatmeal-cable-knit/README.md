@@ -1,6 +1,6 @@
 # Case study: oatmeal cable-knit sweater
 
-<sub>**Case type:** synthetic illustrative example · **Workflow:** synthetic flat-lay photo → synthetic on-model catalog photo · **Category:** knitwear</sub>
+<sub>**Case type:** synthetic photo teaching example · **Workflow:** synthetic flat-lay photo → synthetic on-model catalog photo · **Category:** knitwear</sub>
 
 This case uses AI-created photorealistic teaching images to demonstrate knitwear fidelity checks. It is not a real SKU, customer result, or Modelify.fit generation.
 

@@ -1,8 +1,8 @@
 # Case study: striped T-shirt catalog draft
 
-<sub>**Case type:** illustrative synthetic example · **Workflow:** synthetic flat-lay illustration → AI-generated on-model draft · **Category:** tops</sub>
+<sub>**Case type:** synthetic illustration teaching example · **Workflow:** illustrated flat-lay reference → AI-generated on-model draft · **Category:** tops</sub>
 
-This example uses an illustrated T-shirt reference, not a real product SKU. The generated image is an illustrative draft, not evidence of actual garment fit, material behavior, or Modelify.fit generation quality.
+This example uses an illustrated synthetic T-shirt reference, not a real product SKU. The generated image is an illustrative draft, not evidence of actual garment fit, material behavior, or Modelify.fit generation quality.
 
 ## Before and after
 

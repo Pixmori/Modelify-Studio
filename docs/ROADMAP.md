@@ -16,7 +16,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 - [x] Run real garments end-to-end on Modelify.fit (`examples/camel-wool-coat/` & `examples/burgundy-satin-dress/`), documenting observed fidelity and QA checks.
 - [x] Feature the real Modelify.fit before-and-after cases on `README.md` / `README.zh-CN.md` and the GitHub Pages showcase (`site/index.html`).
-- [ ] Verify the end-to-end `utm_content` → signup → `first_generation_completed` attribution path on Modelify.fit (including consent-banner edge cases).
+- [Deferred] End-to-end `utm_content` → signup → `first_generation_completed` attribution validation is outside the current maintenance scope; no PostHog validation is planned.
 - [x] Complete GitHub repository Topics and Social Preview image.
 - [ ] Distribute the real cases in targeted e-commerce and developer channels, then record referral and activation results.
 
@@ -47,7 +47,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 - [x] Publish `v0.2.0` and complete the five-case visual gallery on GitHub Pages. The remaining priority is now distribution, first-generation attribution, and evidence from real merchant workflows.
 
 - [x] Package the validated `tools/` utility as a lightweight **MCP Server** (`tools/garment-check/src/mcp.ts`, exposing `check_garment_images`) for AI IDEs and submit it to relevant community directories.
-- [ ] Review 90-day funnel metrics by `utm_content` (cases vs. web utility vs. CLI vs. MCP): visits → signups → first successful generation → paid conversion.
+- [Deferred] Review 90-day funnel metrics by `utm_content` (cases vs. web utility vs. CLI vs. MCP). This analytics work is intentionally excluded from the current maintenance plan.
 - [ ] Prune low-impact formats and double down on the highest-converting resource type for the next quarter.
 
 ## Out of scope
@@ -58,10 +58,16 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Current maintenance notes
 
-- Keep dependency updates flowing through Dependabot; merge only after CI passes. Next.js `16.5.0` was merged after the repository CI passed.
-- The mirror workflow succeeds on main, but a Dependabot branch run failed credential validation because repository secrets are not exposed to Dependabot-triggered workflows. The workflow now skips mirror jobs for `dependabot[bot]`; ordinary branch and main mirror runs continue normally. Never print or commit token values.
-- Older merged feature branches remain on the remote; prune them when branch-deletion access is available. The currently listed stale refs are `chore/remove-unused-case-svg`, `docs/add-v020-release-notes`, `docs/chinese-readme-photo-copy`, `docs/readme-release-and-case-copy`, `docs/refresh-current-case-count-and-roadmap`, `docs/refresh-photo-case-copy`, `docs/update-readme-photo-assets`, `fix/pages-unique-artifact-name`, `fix/showcase-real-photo-assets`, and `growth/inspector-seo-cleanup`. Keep `main`; verify each branch is no longer needed before deletion.
-- The canonical five-case release copy is now maintained at [`docs/releases/v0.2.0.md`](releases/v0.2.0.md). The published GitHub Release description remains stale (three cases) and must be updated separately; this repository connection cannot edit an existing Release.
+**Repository health checked: 2026-12-14**
+
+- GitHub currently has no open Issues or Pull Requests.
+- The latest main-branch CI and mirror workflows inspected for this review completed successfully.
+- The published GitHub Release `v0.2.0` now uses the refreshed five-case release notes in [`docs/releases/v0.2.0.md`](releases/v0.2.0.md).
+- Historical maintenance branches have been pruned; `main` is the only remaining branch.
+- Keep the weekly maintenance cadence lightweight: inspect repository health, make at most one evidence-based improvement, run the relevant checks, and open a PR when a change is warranted.
+- Do not add image-generation features or duplicate Modelify.fit product capabilities. Case studies must distinguish the two Modelify.fit showcases from the three synthetic teaching examples.
+- End-to-end attribution and funnel analytics are deferred from this maintenance cycle. No PostHog validation is planned.
+- The mirror workflow skips Dependabot-triggered runs because repository secrets are not exposed to those workflows. Ordinary branch and main mirror runs should continue normally. Never print or commit token values.
 
 ## Release principle
 

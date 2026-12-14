@@ -30,7 +30,7 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 **[查看缎面长裙质检报告](examples/burgundy-satin-dress/README.md)** · **[在并排质检器中打开](https://pixmori.github.io/Modelify-Studio/inspector.html?case=dress)** · **[通用上架验收清单](docs/GARMENT_QA_CHECKLIST.md)**
 
-### 3. 条纹 T 恤平铺初稿（细节跑偏复核示例）
+### 3. 条纹 T 恤平铺初稿（合成插画教学示例）
 
 | 合成平铺参考图 | AI 生成的上身初稿 |
 | :---: | :---: |
@@ -52,7 +52,7 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 ### 5. 燕麦色麻花针织衫（合成摄影质检示例）
 
-| 合成服装参考图 | 概念模特上身稿 |
+| 合成服装参考图 | 合成模特上身照片 |
 | :---: | :---: |
 | <img src="examples/oatmeal-cable-knit/garment-reference.webp" width="230" alt="AI 生成的燕麦色麻花针织衫平铺摄影参考图" /> | <img src="examples/oatmeal-cable-knit/on-model-output.webp" width="230" alt="AI 生成的模特穿着燕麦色麻花针织衫的合成商品摄影图" /> |
 

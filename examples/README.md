@@ -24,15 +24,15 @@ Hanger reference to editorial walking image. Reviews satin sheen, cowl-neck drap
 
 ### 3. Striped T-shirt catalog draft
 
-**Synthetic illustrative example · Tops**
+**Synthetic illustration teaching example · Tops**
 
-Synthetic flat-lay illustration to generated draft. Includes a reconstructed reusable prompt and explicitly separates illustrative observations from real-SKU fit or material claims.
+Illustrated synthetic flat-lay reference to an AI-generated on-model draft. Includes a reconstructed reusable prompt; observations do not establish real-SKU fit or material accuracy.
 
 [Open the striped T-shirt case](striped-tee-catalog/README.md) · [Inspect side by side](https://pixmori.github.io/Modelify-Studio/inspector.html?case=tee)
 
 ### 4. Blue striped button-down shirt
 
-**Synthetic illustrative example · Shirts**
+**Synthetic photo teaching example · Shirts**
 
 AI-created photographic teaching images. Reviews collar, buttons, chest pockets, stripe spacing, and cuff visibility; not a real SKU or Modelify.fit output.
 
@@ -40,7 +40,7 @@ AI-created photographic teaching images. Reviews collar, buttons, chest pockets,
 
 ### 5. Oatmeal cable-knit sweater
 
-**Synthetic illustrative example · Knitwear**
+**Synthetic photo teaching example · Knitwear**
 
 AI-created photographic teaching images. Reviews cable structure, ribbed edges, sleeve volume, and the limits of assessing real yarn texture from generated imagery; not a Modelify.fit output.
 
@@ -56,7 +56,7 @@ AI-created photographic teaching images. Reviews cable structure, ribbed edges, 
 
 Every new case should:
 
-1. State whether it is a real Modelify.fit showcase, a third-party tool demonstration, or a synthetic illustration.
+1. State whether it is a Modelify.fit showcase, a third-party tool demonstration, or a synthetic teaching example; specify whether its source is an illustration or an AI-created photo.
 2. Include the original reference and generated output with dimensions and downloadable files where licensing permits.
 3. Record only known workflow settings; label missing settings as not recorded.
 4. Separate visible observations from measured claims and unverified assumptions.

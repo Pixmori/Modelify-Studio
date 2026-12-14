@@ -30,11 +30,11 @@ Liquid satin sheen, cowl neckline folds, and midi bias-cut hem translated cleanl
 
 **[Inspect the satin dress QA case](examples/burgundy-satin-dress/README.md)** · **[Open in Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html?case=dress)** · **[Garment QA Checklist](docs/GARMENT_QA_CHECKLIST.md)**
 
-### 3. Striped T-shirt flat-lay draft (illustrative fidelity drift check)
+### 3. Striped T-shirt flat-lay draft (synthetic illustration teaching example)
 
 | Synthetic flat-lay reference | AI-generated on-model draft |
 | :---: | :---: |
-| <img src="examples/striped-tee-catalog/garment-reference.png" width="230" alt="Synthetic flat-lay photo of a navy T-shirt with three orange stripes and an M7 patch" /> | <img src="examples/striped-tee-catalog/on-model-draft.jpg" width="230" alt="AI-generated model wearing a navy T-shirt with three orange stripes and an M7 patch" /> |
+| <img src="examples/striped-tee-catalog/garment-reference.png" width="230" alt="Illustrated flat-lay reference of a navy T-shirt with three orange stripes and an M7 patch" /> | <img src="examples/striped-tee-catalog/on-model-draft.jpg" width="230" alt="AI-generated model wearing a navy T-shirt with three orange stripes and an M7 patch" /> |
 
 The draft kept the three stripes and M7 patch, but the stripes came out wider and darker, and the sleeves looked tighter. Use it as a catalog draft, not as evidence of exact product fit.
 
