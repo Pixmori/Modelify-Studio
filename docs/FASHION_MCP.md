@@ -59,8 +59,22 @@ pnpm --filter @modelify-studio/garment-check test
 pnpm --filter @modelify-studio/garment-check typecheck
 ```
 
+## Connecting to Modelify Agent API v1 (Remote Generation)
+
+While `tools/garment-check/dist/mcp.js` in this repository stays local and zero-key for pre-upload QA and prompt preparation, Modelify now exposes a hosted **OAuth 2.1 + Agent API v1** interface for authenticated remote workflows:
+
+- **OAuth discovery:** `https://modelify.fit/.well-known/oauth-authorization-server` (staging: `https://preview.modelify.fit/.well-known/oauth-authorization-server`)
+- **Protected resource metadata:** `https://modelify.fit/.well-known/oauth-protected-resource/api/agent/v1`
+- **Auth flow:** Public OAuth 2.1 Authorization Code + PKCE (`S256`) with dynamic client registration (`POST /api/oauth/register`), browser consent (`GET /api/oauth/authorize`), token exchange/atomic refresh rotation (`POST /api/oauth/token`), and revocation (`POST /api/oauth/revoke`).
+- **Typical workflow after local QA:**
+  1. Run `check_garment_images` and `generate_fashion_prompt` locally.
+  2. Authenticate with Modelify OAuth (`uploads:write images:write tasks:read capabilities:read profile:read`).
+  3. Fetch `GET /api/agent/v1/me` (for `user.id`) and `GET /api/agent/v1/models` (for active model presets).
+  4. Upload the validated garment image via `POST /api/agent/v1/uploads` (presigned `PUT` returning `publicUrl`) or `POST /api/agent/v1/uploads/direct` (multipart returning `url`).
+  5. Submit `POST /api/agent/v1/image-tasks` (with lowercase `gender`, `ethnicity`, `bodyType` enums) and poll `GET /api/agent/v1/tasks/<taskId>`.
+
 ## Roadmap boundary
 
-The first MCP toolkit release is local-first and zero-key. Image understanding with a vision model, remote HTTP transport, authentication, task orchestration, and a multi-step Fashion Agent are later phases. No fictional Modelify API endpoints are assumed.
+The `garment-check` MCP server in this repository is local-first and zero-key. Vision-based garment understanding and a bundled remote-generation MCP bridge in Modelify Studio are later phases.
 
 After preparing input images, users can continue to [Modelify](https://modelify.fit/flat-lay-to-model?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=fashion_mcp) and review outputs in the [Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html).

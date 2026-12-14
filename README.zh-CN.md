@@ -73,7 +73,7 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
   node tools/garment-check/dist/cli.js --preset amazon path/to/garment.jpg
   ```
 
-- **Fashion MCP Toolkit**（[配置与工具说明](docs/FASHION_MCP.md)）— 将 `tools/garment-check/dist/mcp.js` 通过 stdio 接入 Claude、Cursor 或 Codex。提供 `check_garment_images`、`get_garment_qa_rules` 和 `generate_fashion_prompt` 三个工具，用于本地图片质检、规范查询和结构化摄影提示词生成，无需 API Key 或自建生图服务。
+- **Fashion MCP Toolkit**（[配置与工具说明](docs/FASHION_MCP.md)）— 将 `tools/garment-check/dist/mcp.js` 通过 stdio 接入 Claude、Cursor 或 Codex。提供 `check_garment_images`、`get_garment_qa_rules` 和 `generate_fashion_prompt` 三个工具，用于本地零密钥图片质检、规范查询和结构化摄影提示词生成。如需在本地质检后对接云端生图，可参考 [Modelify Agent API v1（OAuth 2.1 PKCE）接入指南](docs/FASHION_MCP.md#connecting-to-modelify-agent-api-v1-remote-generation)。
 
 ## 这里有什么？
 

@@ -73,7 +73,7 @@ All tools run locally with **zero API keys**:
   node tools/garment-check/dist/cli.js --preset amazon path/to/garment.jpg
   ```
 
-- **Fashion MCP Toolkit** ([setup and tool guide](docs/FASHION_MCP.md)) — connect `tools/garment-check/dist/mcp.js` to Claude, Cursor, or Codex over stdio. It exposes `check_garment_images`, `get_garment_qa_rules`, and `generate_fashion_prompt` for local image QA and structured fashion-prompt preparation. No API key or image-generation backend is required.
+- **Fashion MCP Toolkit** ([setup and tool guide](docs/FASHION_MCP.md)) — connect `tools/garment-check/dist/mcp.js` to Claude, Cursor, or Codex over stdio. It exposes `check_garment_images`, `get_garment_qa_rules`, and `generate_fashion_prompt` for local image QA and structured fashion-prompt preparation with zero API keys. For remote generation after local QA, see the [Modelify Agent API v1 (OAuth 2.1 PKCE) integration guide](docs/FASHION_MCP.md#connecting-to-modelify-agent-api-v1-remote-generation).
 
 ## What you'll find here
 

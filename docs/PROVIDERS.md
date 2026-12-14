@@ -27,4 +27,4 @@ An integration example may be added after confirming:
 
 ## Current status
 
-This repository does not claim to provide a standalone provider hub, generation API, or SDK. Check the official [Modelify website](https://modelify.fit) for current product capabilities.
+Modelify exposes its hosted **Agent API v1** via OAuth 2.1 Authorization Code + PKCE (`https://modelify.fit/.well-known/oauth-authorization-server` and `/api/agent/v1/*`; see [Fashion MCP Toolkit](FASHION_MCP.md#connecting-to-modelify-agent-api-v1-remote-generation) for the verified integration flow). This repository does not provide a standalone provider hub or competing generation backend. Check the official [Modelify website](https://modelify.fit) for current product capabilities.
