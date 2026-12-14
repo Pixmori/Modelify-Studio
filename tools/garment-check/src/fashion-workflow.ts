@@ -36,7 +36,7 @@ function cleanText(value: unknown, field: string, maxLength: number, required = 
     return undefined;
   }
   if (typeof value !== "string") throw new Error(`"${field}" must be a string.`);
-  const cleaned = value.replace(/[\\u0000-\\u001f\\u007f]/g, " ").replace(/\\s+/g, " ").trim();
+  const cleaned = value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
   if (!cleaned && required) throw new Error(`"${field}" cannot be empty.`);
   if (cleaned.length > maxLength) throw new Error(`"${field}" must be ${maxLength} characters or fewer.`);
   return cleaned || undefined;
@@ -126,7 +126,7 @@ export function generateFashionPrompt(input: FashionPromptInput) {
     SCENE_GUIDANCE[scene],
     modelDescription ? `Model direction: ${modelDescription}` : undefined,
     "Keep the garment unobstructed and sufficiently visible for product-detail review. Use realistic fabric behavior, natural anatomy, and clean photographic lighting.",
-  ].filter((line): line is string => Boolean(line)).join("\\n");
+  ].filter((line): line is string => Boolean(line)).join("\n");
 
   const negativePrompt = [
     "garment redesign",
