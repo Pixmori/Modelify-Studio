@@ -5,6 +5,7 @@ import test from "node:test";
 import { PNG } from "pngjs";
 import { analyzeImageBuffer } from "./index.js";
 import { runCheckTool } from "./mcp.js";
+import { generateFashionPrompt, getGarmentQaRules } from "./fashion-workflow.js";
 
 function makeSolidPng(width: number, height: number, bg: [number, number, number], box?: [number, number, number]): Buffer {
   const png = new PNG({ width, height });
@@ -66,4 +67,53 @@ test("MCP runCheckTool summarizes directory results", () => {
   assert.equal(summary.passedCount, 2);
   assert.equal(summary.failedCount, 0);
   assert.ok(summary.nextStep.includes("utm_content=mcp_garment_check"));
+});
+
+
+test("MCP QA rules expose preset thresholds and explain heuristic limitations", () => {
+  const allRules = getGarmentQaRules();
+  assert.equal(allRules.presets.length, 3);
+  assert.equal(allRules.presets.find((preset) => preset.name === "amazon")?.minimumLongestEdgePx, 1000);
+  assert.ok(allRules.measurementNotes.some((note) => note.includes("not official marketplace certification")));
+
+  const shopifyRules = getGarmentQaRules("shopify");
+  assert.equal(shopifyRules.presets.length, 1);
+  assert.equal(shopifyRules.presets[0].requiresWhiteBackground, false);
+});
+
+test("fashion prompt uses supplied attributes without inventing missing garment facts", () => {
+  const result = generateFashionPrompt({
+    garmentType: "double-breasted wool coat",
+    color: "camel",
+    material: "brushed wool",
+    details: ["six buttons in a 3x2 layout", "peak lapels", "two hip flap pockets"],
+    scene: "studio-neutral",
+    outputPurpose: "catalog",
+  });
+
+  assert.match(result.prompt, /double-breasted wool coat/);
+  assert.match(result.prompt, /brushed wool/);
+  assert.match(result.prompt, /six buttons in a 3x2 layout/);
+  assert.match(result.prompt, /Do not add, remove, redesign, or simplify/);
+  assert.equal(result.scene, "studio-neutral");
+  assert.ok(result.negativePrompt.includes("invented garment details"));
+  assert.ok(result.warnings.some((warning) => warning.includes("does not analyze an image")));
+  assert.equal(result.suppliedAttributes.silhouette, null);
+});
+
+test("fashion prompt validates required and bounded input", () => {
+  assert.throws(() => generateFashionPrompt({ garmentType: "" }), /garmentType/);
+  assert.throws(
+    () => generateFashionPrompt({ garmentType: "shirt", scene: "runway" as never }),
+    /scene/
+  );
+  assert.throws(
+    () => generateFashionPrompt({ garmentType: "shirt", details: Array.from({ length: 13 }, (_, i) => `detail ${i}`) }),
+    /at most 12/
+  );
+});
+
+test("MCP image checker enforces input path limit before filesystem access", () => {
+  const paths = Array.from({ length: 21 }, (_, index) => `not-read-${index}.png`);
+  assert.throws(() => runCheckTool(paths), /At most 20 input paths/);
 });
