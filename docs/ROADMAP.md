@@ -38,7 +38,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 - [x] Build and publish 1 focused, tested CLI utility under `tools/` (`tools/garment-check`: Amazon/Shopify/AI-input resolution, file size, aspect ratio, pure-white background, and framing validation with zero API keys).
 - [x] Include automated tests (`pnpm --filter @modelify-studio/garment-check test`), sample inputs, and CLI usage docs.
 - [x] Publish tagged GitHub Release `v0.2.0` and cross-link tools and examples with dedicated `utm_content` tags.
-- [x] Add refreshed five-case release notes at [`docs/releases/v0.2.0.md`](releases/v0.2.0.md); the existing GitHub Release description still needs to be manually replaced with this canonical copy.
+- [x] Add refreshed five-case release notes at [`docs/releases/v0.2.0.md`](releases/v0.2.0.md) and publish the same canonical copy in the GitHub Release description.
 
 **Exit criteria:** Developers can run the CLI in one command with zero API keys and passing tests; tool output links naturally to the next workflow step.
 
@@ -46,9 +46,19 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 - [x] Publish `v0.2.0` and complete the five-case visual gallery on GitHub Pages. The remaining priority is now distribution, first-generation attribution, and evidence from real merchant workflows.
 
-- [x] Package the validated `tools/` utility as a lightweight **MCP Server** (`tools/garment-check/src/mcp.ts`, exposing `check_garment_images`) for AI IDEs and submit it to relevant community directories.
+- [x] Package the validated `tools/` utility as a local **Fashion MCP Toolkit** (`tools/garment-check/src/mcp.ts`) for AI IDEs, exposing `check_garment_images`, `get_garment_qa_rules`, and `generate_fashion_prompt` over stdio.
 - [Deferred] Review 90-day funnel metrics by `utm_content` (cases vs. web utility vs. CLI vs. MCP). This analytics work is intentionally excluded from the current maintenance plan.
 - [ ] Prune low-impact formats and double down on the highest-converting resource type for the next quarter.
+
+
+## Fashion MCP Toolkit — local-first expansion
+
+- [x] Extend the existing stdio MCP server with deterministic QA-rule lookup and structured fashion-prompt generation.
+- [x] Add bounded input validation for image paths, file counts, and file sizes.
+- [x] Document tool schemas, setup, and the limits of heuristic QA checks in [`docs/FASHION_MCP.md`](FASHION_MCP.md).
+- [x] Keep the first expansion zero-key and local; no image content is sent to a third-party model.
+- [Deferred] Vision-based garment understanding and generated-image comparison require an explicitly configured multimodal provider and belong to a later Agent phase.
+- [Deferred] Remote HTTP MCP, authentication, and hosted task orchestration are later deployment work, not part of the local toolkit.
 
 ## Out of scope
 
