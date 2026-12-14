@@ -1,6 +1,6 @@
 {
   "name": "@modelify-studio/garment-check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-API-key CLI to validate garment image resolution, framing, file size, and white-background compliance for AI try-on and e-commerce.",
   "license": "Apache-2.0",
   "type": "module",

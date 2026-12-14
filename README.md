@@ -73,7 +73,7 @@ All tools run locally with **zero API keys**:
   node tools/garment-check/dist/cli.js --preset amazon path/to/garment.jpg
   ```
 
-- **MCP Server (`check_garment_images`)** — connect `tools/garment-check/dist/mcp.js` to Claude, Cursor, or Codex over stdio to audit local garment images directly inside your AI IDE.
+- **Fashion MCP Toolkit** ([setup and tool guide](docs/FASHION_MCP.md)) — connect `tools/garment-check/dist/mcp.js` to Claude, Cursor, or Codex over stdio. It exposes `check_garment_images`, `get_garment_qa_rules`, and `generate_fashion_prompt` for local image QA and structured fashion-prompt preparation. No API key or image-generation backend is required.
 
 ## What you'll find here
 
