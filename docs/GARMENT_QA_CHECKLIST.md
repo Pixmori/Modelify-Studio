@@ -1,6 +1,6 @@
 # E-commerce Apparel AI Image QA Checklist
 
-A practical pre-publish inspection checklist distilled from real before-and-after tests in `examples/` ([striped tee](../examples/striped-tee-catalog/README.md), [camel wool coat](../examples/camel-wool-coat/README.md), [burgundy satin dress](../examples/burgundy-satin-dress/README.md)).
+A practical pre-publish inspection checklist informed by the published case studies in `examples/`. The library includes two Modelify.fit showcases ([camel wool coat](../examples/camel-wool-coat/README.md) and [burgundy satin dress](../examples/burgundy-satin-dress/README.md)) plus synthetic teaching examples ([striped tee](../examples/striped-tee-catalog/README.md), [blue striped shirt](../examples/blue-striped-shirt/README.md), and [oatmeal cable-knit](../examples/oatmeal-cable-knit/README.md)). Synthetic examples illustrate review techniques; they are not real-SKU validation or Modelify.fit generation evidence.
 
 Use this checklist before publishing AI-generated on-model photos to a Shopify PDP, Amazon listing, or brand lookbook. You can also run these checks side-by-side in the browser with the **[Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html)**.
 
