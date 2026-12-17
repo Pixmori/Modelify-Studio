@@ -18,7 +18,11 @@ Welcome to the Modelify Studio open-source resource hub.
 - **Examples:** reproducible use cases and integrations based on verified, public interfaces.
 - **Showcases:** accurate before-and-after examples and Modelify product demonstrations.
 
-These areas will be populated incrementally. Do not assume a tool, integration, or feature is available unless its implementation and usage instructions are present.
+## Garment QA tools
+
+- [Garment Fidelity Inspector](https://pixmori.github.io/Modelify-Studio/inspector.html) — compare a garment reference and a generated image in your browser with synchronized zoom, a split view, and a QA checklist.
+- [`garment-check` CLI](../../tools/garment-check/README.md#cli-usage) — check local PNG and JPEG files for resolution, file size, aspect ratio, background, and framing. The CLI supports individual files and folders.
+- [Fashion MCP Toolkit](../FASHION_MCP.md#local-setup) — connect a local stdio MCP client to run garment QA, see the rules behind the checks, and prepare fashion prompts from known garment details. No API key is required.
 
 ## Try Modelify
 
