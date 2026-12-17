@@ -7,24 +7,25 @@ const resources = [
     title: "Prompt library",
     description: "Reusable prompts for on-model catalog photos, lifestyle shots, garment details, and ghost mannequin references.",
     status: "Available",
-    href: `${repositoryUrl}/tree/main/prompts`,
-    action: "Browse prompts",
+    links: [{ href: `${repositoryUrl}/tree/main/prompts`, label: "Browse prompts" }],
   },
   {
     number: "02",
     title: "Guides and examples",
     description: "Explore the resource index for fashion photography workflows and guidance on evaluating generated images.",
     status: "Resource index",
-    href: `${repositoryUrl}/blob/main/docs/wiki/Home.md`,
-    action: "View the resource index",
+    links: [{ href: `${repositoryUrl}/blob/main/docs/wiki/Home.md`, label: "View the resource index" }],
   },
   {
     number: "03",
-    title: "Lightweight image tools",
-    description: "The roadmap covers small utilities for preparing and checking e-commerce images.",
-    status: "Planned",
-    href: `${repositoryUrl}/blob/main/docs/ROADMAP.md`,
-    action: "View the roadmap",
+    title: "Garment QA tools",
+    description: "Compare garment references with generated images, check input files locally, and prepare fashion prompts.",
+    status: "Available",
+    links: [
+      { href: "https://pixmori.github.io/Modelify-Studio/inspector.html", label: "Open the Fidelity Inspector" },
+      { href: `${repositoryUrl}/blob/main/tools/garment-check/README.md#cli-usage`, label: "Use the garment-check CLI" },
+      { href: `${repositoryUrl}/blob/main/docs/FASHION_MCP.md#local-setup`, label: "Set up the Fashion MCP Toolkit" },
+    ],
   },
 ];
 
@@ -67,7 +68,6 @@ export default function Home() {
             <div className="eyebrow">RESOURCE HUB</div>
             <h2 id="modules-title">Find a starting point.</h2>
           </div>
-          <p>Start with what is published, or see what is planned next.</p>
         </div>
         <div className="module-grid">
           {resources.map((resource) => (
@@ -78,7 +78,9 @@ export default function Home() {
               </div>
               <h3>{resource.title}</h3>
               <p>{resource.description}</p>
-              <p><a href={resource.href}>{resource.action} <span aria-hidden="true">↗</span></a></p>
+              {resource.links.map(({ href, label }) => (
+                <p key={href}><a href={href}>{label} <span aria-hidden="true">↗</span></a></p>
+              ))}
             </article>
           ))}
         </div>
