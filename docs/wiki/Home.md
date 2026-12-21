@@ -8,6 +8,7 @@ Welcome to the Modelify Studio open-source resource hub.
 
 - [Project positioning](../PRODUCT.md) — what Studio is and what it intentionally does not build.
 - [Roadmap](../ROADMAP.md) — planned resources and publishing priorities.
+- [Growth strategy](../GROWTH-STRATEGY.md) — referral URL conventions and measurement limits.
 - [Contributing](../../CONTRIBUTING.md) — how to contribute.
 
 ## Resource areas
@@ -38,6 +39,7 @@ Modelify is the commercial product. Studio provides useful resources and example
 - [简体中文 README](../../README.zh-CN.md)
 - [Project positioning](../PRODUCT.md)
 - [Roadmap](../ROADMAP.md)
+- [Growth strategy](../GROWTH-STRATEGY.md)
 
 ## Documentation rule
 

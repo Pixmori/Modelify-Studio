@@ -68,13 +68,14 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 
 ## Current maintenance notes
 
-**Repository health checked: 2026-12-14**
+**Repository health checked: 2026-12-21**
 
-- GitHub currently has no open Issues or Pull Requests.
+- GitHub currently has 2 open Dependabot pull requests (#39 and #40); no standalone issues are open.
 - The latest main-branch CI and mirror workflows inspected for this review completed successfully.
 - The published GitHub Release `v0.2.0` now uses the refreshed five-case release notes in [`docs/releases/v0.2.0.md`](releases/v0.2.0.md).
 - Historical maintenance branches have been pruned; `main` is the only remaining branch.
 - Keep the weekly maintenance cadence lightweight: inspect repository health, make at most one evidence-based improvement, run the relevant checks, and open a PR when a change is warranted.
+- Canonical GitHub-to-Modelify referral URL conventions are documented in [`docs/GROWTH-STRATEGY.md`](GROWTH-STRATEGY.md); UTM tags alone do not verify analytics or conversion events.
 - Do not add image-generation features or duplicate Modelify.fit product capabilities. Case studies must distinguish the two Modelify.fit showcases from the three synthetic teaching examples.
 - End-to-end attribution and funnel analytics are deferred from this maintenance cycle. No PostHog validation is planned.
 - The mirror workflow skips Dependabot-triggered runs because repository secrets are not exposed to those workflows. Ordinary branch and main mirror runs should continue normally. Never print or commit token values.

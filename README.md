@@ -6,7 +6,7 @@ Modelify Studio is the open-source growth and developer-resource project around 
 
 > **Important:** Modelify.fit is the core product. Modelify Studio is not a second image-generation SaaS and does not aim to rebuild Modelify's hosted generation engine, model library, job infrastructure, or paid product features.
 
-[简体中文](README.zh-CN.md) · [Resources](docs/) · [Release notes](docs/releases/v0.2.0.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Resources](docs/) · [Release notes](docs/releases/v0.2.0.md) · [Roadmap](docs/ROADMAP.md) · [Growth strategy](docs/GROWTH-STRATEGY.md) · [Contributing](CONTRIBUTING.md)
 
 ## Start here: garment case studies and fidelity reviews
 
@@ -125,6 +125,7 @@ Useful contributions include improving guides, adding well-documented prompts, s
 - **Website:** [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=readme_en)
 - **Repository:** https://github.com/Pixmori/Modelify-Studio
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
+- **Growth strategy:** [docs/GROWTH-STRATEGY.md](docs/GROWTH-STRATEGY.md)
 - **Project positioning:** [docs/PRODUCT.md](docs/PRODUCT.md)
 
 ## License

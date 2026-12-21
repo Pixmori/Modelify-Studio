@@ -6,7 +6,7 @@ Modelify Studio 是围绕 [Modelify](https://modelify.fit/?utm_source=github&utm
 
 > **重要说明：** Modelify.fit 才是核心产品。Modelify Studio 不是第二套 AI 生图 SaaS，也不会重新开发 Modelify 已有的在线生图引擎、模特库、任务基础设施或付费产品功能。
 
-[English](README.md) · [资源与文档](docs/) · [v0.2.0 发布说明](docs/releases/v0.2.0.md) · [项目路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md)
+[English](README.md) · [资源与文档](docs/) · [v0.2.0 发布说明](docs/releases/v0.2.0.md) · [项目路线图](docs/ROADMAP.md) · [增长策略](docs/GROWTH-STRATEGY.md) · [贡献指南](CONTRIBUTING.md)
 
 ## 先看案例：服装图像案例与保真质检
 
@@ -125,6 +125,7 @@ Modelify Studio 刻意不重复开发：
 - **官方网站：** [Modelify](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=readme_zh)
 - **GitHub：** https://github.com/Pixmori/Modelify-Studio
 - **路线图：** [docs/ROADMAP.md](docs/ROADMAP.md)
+- **增长策略：** [docs/GROWTH-STRATEGY.md](docs/GROWTH-STRATEGY.md)
 - **项目定位：** [docs/PRODUCT.md](docs/PRODUCT.md)
 
 ## 许可证
