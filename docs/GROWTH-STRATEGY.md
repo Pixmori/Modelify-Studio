@@ -2,7 +2,7 @@
 
 ## Purpose and project boundary
 
-Modelify Studio is the Apache-2.0 open-source resource and discovery entry point for [Modelify.fit](https://modelify.fit). It attracts relevant developers, designers, and e-commerce teams with practical guides, prompt libraries, examples, and lightweight utilities.
+Modelify Studio is the Apache-2.0 open-source resource and discovery entry point for [Modelify.fit](https://modelify.fit/?utm_source=github&utm_medium=opensource&utm_campaign=modelify_studio&utm_content=growth_strategy). It attracts relevant developers, designers, and e-commerce teams with practical guides, prompt libraries, examples, and lightweight utilities.
 
 Modelify.fit remains the hosted commercial product. This strategy does not propose a separate Studio SaaS, self-hosted generation service, or provider orchestration product.
 
@@ -25,7 +25,7 @@ Keep the first three values consistent:
 | `utm_campaign` | `modelify_studio` | Groups referrals from this project. |
 | `utm_content` | A stable, placement-specific slug | Distinguishes the exact link location or resource. |
 
-Use lowercase `snake_case` for `utm_content`, for example `readme_en`, `readme_zh`, `readme_camel_coat`, `wiki_home`, `pages_home`, `qa_checklist`, `cli_garment_check`, or `fashion_mcp`. Reuse a slug only when the placement is the same. Do not put personal data or user identifiers in any UTM value.
+Use lowercase `snake_case` for `utm_content`, for example `readme_en`, `readme_zh`, `readme_camel_coat`, `wiki_home`, `pages_home`, `qa_checklist`, `cli_garment_check`, `fashion_mcp`, or `growth_strategy`. Reuse a slug only when the placement is the same. Do not put personal data or user identifiers in any UTM value.
 
 Prefer the most relevant Modelify destination rather than sending every link to the homepage. If a destination already has query parameters, append the UTM parameters with `&` instead of starting a second query string.
 
