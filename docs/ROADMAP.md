@@ -71,7 +71,7 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 **Repository health checked: 2026-12-21**
 
 - GitHub currently has 2 open Dependabot pull requests (#39 and #40); no standalone issues are open.
-- The latest main-branch CI and mirror workflows inspected for this review completed successfully.
+- The latest code-changing main commit (`5f4883f`, 2026-12-17) passed CI and mirror workflows. This review's documentation-only update did not trigger CI because `.github/workflows/ci.yml` ignores Markdown and `docs/**` paths; the final mirror run completed successfully.
 - The published GitHub Release `v0.2.0` now uses the refreshed five-case release notes in [`docs/releases/v0.2.0.md`](releases/v0.2.0.md).
 - Historical maintenance branches have been pruned; `main` is the only remaining branch.
 - Keep the weekly maintenance cadence lightweight: inspect repository health, make at most one evidence-based improvement, run the relevant checks, and open a PR when a change is warranted.
