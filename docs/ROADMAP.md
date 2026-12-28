@@ -72,7 +72,7 @@ Keep this project on a predictable weekly cadence. Each week should ship one foc
 
 | Week | Focus | Planned deliverable | Status |
 | --- | --- | --- | --- |
-| 1 | Garment QA batch workflow | Versioned JSON batch-report export, aggregate pass/fail/warning summary, CLI integration tests, and bilingual usage docs. | In progress on `feat/garment-check-json-report` |
+| 1 | Garment QA batch workflow | Versioned JSON batch-report export, aggregate pass/fail/warning summary, CLI integration tests, and bilingual usage docs. | Complete — PR #46 merged; CI passed |
 | 2 | Fashion MCP workflow | Add a practical batch-QA workflow example and improve tool usage/error guidance without adding speculative vision capabilities. | Planned |
 | 3 | Fashion Prompt Library | Publish 20 curated, clearly categorized prompt recipes with required inputs, intended use, and fidelity cautions. | Planned |
 | 4 | Agent API ecosystem | Add a runnable TypeScript OAuth 2.1 PKCE + Agent API v1 example based only on the documented public endpoints. | Planned |
@@ -90,9 +90,9 @@ Keep this project on a predictable weekly cadence. Each week should ship one foc
 **Repository health checked: 2026-12-28**
 
 - The repository is public, uses `main` as its default branch, and remains licensed under Apache-2.0.
-- The latest inspected `main` commit is `3589507` (2026-12-24); the newest commits are primarily dependency maintenance, following the December 17 Garment QA homepage update.
+- The latest inspected `main` commit is `7a3bd1f` (2026-12-28), which includes the versioned garment-check batch-report export.
 - No open standalone GitHub issues were returned by the current repository search.
-- The Week 1 JSON batch-report enhancement is being developed on `feat/garment-check-json-report`; it must pass CI before being marked complete or merged.
+- The Week 1 JSON batch-report enhancement was merged as PR #46. GitHub Actions CI passed TypeScript checks, package tests, and the web build.
 - Keep the weekly maintenance cadence lightweight: inspect repository health, make one evidence-based improvement, run the relevant checks, and open a PR when a change is warranted.
 - Canonical GitHub-to-Modelify referral URL conventions are documented in [`docs/GROWTH-STRATEGY.md`](GROWTH-STRATEGY.md); UTM tags alone do not verify analytics or conversion events.
 - Do not add image-generation features or duplicate Modelify.fit product capabilities. Case studies must distinguish the two Modelify.fit showcases from the three synthetic teaching examples.
