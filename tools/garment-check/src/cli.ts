@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { analyzeImageBuffer, collectImageFiles, createBatchReport, PRESETS, type PresetName } from "./index.js";
+import { analyzeImageBuffer, collectImageFiles, createBatchReport, PRESETS, type ImageReport, type PresetName } from "./index.js";
 
 function printHelp() {
   console.log(`garment-check — Validate garment images for AI try-on & e-commerce
@@ -74,7 +74,7 @@ function main() {
     process.exit(2);
   }
 
-  let reports;
+  let reports: ImageReport[];
   try {
     reports = files.map((file) => analyzeImageBuffer(file, fs.readFileSync(file), preset));
   } catch (error) {
