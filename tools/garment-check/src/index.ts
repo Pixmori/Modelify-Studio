@@ -73,6 +73,41 @@ export interface ImageReport {
   findings: CheckFinding[];
 }
 
+export interface BatchReport {
+  schemaVersion: "1.0.0";
+  generatedAt: string;
+  preset: PresetName;
+  summary: {
+    total: number;
+    passed: number;
+    failed: number;
+    warnings: number;
+  };
+  reports: ImageReport[];
+}
+
+export function createBatchReport(
+  reports: ImageReport[],
+  preset: PresetName,
+  generatedAt: Date = new Date()
+): BatchReport {
+  return {
+    schemaVersion: "1.0.0",
+    generatedAt: generatedAt.toISOString(),
+    preset,
+    summary: {
+      total: reports.length,
+      passed: reports.filter((report) => report.passed).length,
+      failed: reports.filter((report) => !report.passed).length,
+      warnings: reports.reduce(
+        (count, report) => count + report.findings.filter((finding) => finding.status === "warn").length,
+        0
+      ),
+    },
+    reports,
+  };
+}
+
 export interface DecodedImage {
   format: "png" | "jpeg";
   width: number;
