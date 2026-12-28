@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-import { analyzeImageBuffer, collectImageFiles, PRESETS, type PresetName } from "./index.js";
+import path from "node:path";
+import { analyzeImageBuffer, collectImageFiles, createBatchReport, PRESETS, type PresetName } from "./index.js";
 
 function printHelp() {
   console.log(`garment-check — Validate garment images for AI try-on & e-commerce
 
 Usage:
-  garment-check [--preset ai-input|amazon|shopify] [--json] <file-or-dir...>
+  garment-check [--preset ai-input|amazon|shopify] [--json] [--report <file>] <file-or-dir...>
 
 Options:
   --preset <name>   Validation ruleset (default: ai-input)
-  --json            Output machine-readable JSON report
+  --json            Output the per-image results as a JSON array on stdout
+  --report <file>   Write a versioned JSON batch report with summary and findings
   -h, --help        Show this help message
 
 Next step after passing input checks:
@@ -23,6 +25,7 @@ function main() {
   const args = process.argv.slice(2);
   let preset: PresetName = "ai-input";
   let jsonOutput = false;
+  let reportPath: string | undefined;
   const targets: string[] = [];
 
   for (let i = 0; i < args.length; i += 1) {
@@ -32,6 +35,14 @@ function main() {
       process.exit(0);
     } else if (arg === "--json") {
       jsonOutput = true;
+    } else if (arg === "--report") {
+      const value = args[i + 1];
+      if (!value || value.startsWith("--")) {
+        console.error("--report requires a file path.");
+        process.exit(2);
+      }
+      reportPath = value;
+      i += 1;
     } else if (arg === "--preset") {
       const value = args[i + 1] as PresetName | undefined;
       if (!value || !(value in PRESETS)) {
@@ -50,13 +61,47 @@ function main() {
     process.exit(2);
   }
 
-  const files = collectImageFiles(targets);
+  let files: string[];
+  try {
+    files = collectImageFiles(targets);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : "Unable to read input paths.");
+    process.exit(2);
+  }
+
   if (files.length === 0) {
     console.error("No PNG or JPEG images found in the specified path(s).");
     process.exit(2);
   }
 
-  const reports = files.map((file) => analyzeImageBuffer(file, fs.readFileSync(file), preset));
+  let reports;
+  try {
+    reports = files.map((file) => analyzeImageBuffer(file, fs.readFileSync(file), preset));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : "Unable to analyze one or more images.");
+    process.exit(2);
+  }
+
+  if (reportPath) {
+    const resolvedReportPath = path.resolve(reportPath);
+    if (files.some((file) => path.resolve(file) === resolvedReportPath)) {
+      console.error("Report path must not overwrite one of the input images.");
+      process.exit(2);
+    }
+    const batchReport = createBatchReport(reports, preset);
+    try {
+      fs.mkdirSync(path.dirname(resolvedReportPath), { recursive: true });
+      fs.writeFileSync(resolvedReportPath, `${JSON.stringify(batchReport, null, 2)}\n`, "utf8");
+    } catch (error) {
+      console.error(error instanceof Error ? `Unable to write report: ${error.message}` : "Unable to write report.");
+      process.exit(2);
+    }
+    if (jsonOutput) {
+      console.error(`JSON report written to ${resolvedReportPath}`);
+    } else {
+      console.log(`\nJSON report written to ${resolvedReportPath}`);
+    }
+  }
 
   if (jsonOutput) {
     console.log(JSON.stringify(reports, null, 2));
