@@ -66,18 +66,37 @@ Our primary goal over the next 90 days is **measurable user activation** — spe
 - Reimplementing Modelify's user accounts, job queues, billing/credits system, or paid workspace.
 - Shipping speculative SDKs or API examples before corresponding public Modelify interfaces exist.
 
+## Four-week maintenance cycle (starting 2026-12-28)
+
+Keep this project on a predictable weekly cadence. Each week should ship one focused improvement or resource, with tests and documentation updated in the same change.
+
+| Week | Focus | Planned deliverable | Status |
+| --- | --- | --- | --- |
+| 1 | Garment QA batch workflow | Versioned JSON batch-report export, aggregate pass/fail/warning summary, CLI integration tests, and bilingual usage docs. | In progress on `feat/garment-check-json-report` |
+| 2 | Fashion MCP workflow | Add a practical batch-QA workflow example and improve tool usage/error guidance without adding speculative vision capabilities. | Planned |
+| 3 | Fashion Prompt Library | Publish 20 curated, clearly categorized prompt recipes with required inputs, intended use, and fidelity cautions. | Planned |
+| 4 | Agent API ecosystem | Add a runnable TypeScript OAuth 2.1 PKCE + Agent API v1 example based only on the documented public endpoints. | Planned |
+
+### Weekly acceptance criteria
+
+- The change solves a documented user or developer workflow; avoid feature work that duplicates Modelify.fit.
+- Code changes include focused automated tests and pass the repository CI workflow.
+- User-facing behavior is documented in English and Simplified Chinese where appropriate.
+- Release notes and version numbers are updated only when a tagged release is actually published.
+- If no evidence supports a code change, ship a useful documentation/example improvement instead of adding speculative functionality.
+
 ## Current maintenance notes
 
-**Repository health checked: 2026-12-21**
+**Repository health checked: 2026-12-28**
 
-- GitHub currently has 2 open Dependabot pull requests (#39 and #40); no standalone issues are open.
-- The latest code-changing main commit (`5f4883f`, 2026-12-17) passed CI and mirror workflows. This review's documentation-only update did not trigger CI because `.github/workflows/ci.yml` ignores Markdown and `docs/**` paths; the final mirror run completed successfully.
-- The published GitHub Release `v0.2.0` now uses the refreshed five-case release notes in [`docs/releases/v0.2.0.md`](releases/v0.2.0.md).
-- Historical maintenance branches have been pruned; `main` is the only remaining branch.
-- Keep the weekly maintenance cadence lightweight: inspect repository health, make at most one evidence-based improvement, run the relevant checks, and open a PR when a change is warranted.
+- The repository is public, uses `main` as its default branch, and remains licensed under Apache-2.0.
+- The latest inspected `main` commit is `3589507` (2026-12-24); the newest commits are primarily dependency maintenance, following the December 17 Garment QA homepage update.
+- No open standalone GitHub issues were returned by the current repository search.
+- The Week 1 JSON batch-report enhancement is being developed on `feat/garment-check-json-report`; it must pass CI before being marked complete or merged.
+- Keep the weekly maintenance cadence lightweight: inspect repository health, make one evidence-based improvement, run the relevant checks, and open a PR when a change is warranted.
 - Canonical GitHub-to-Modelify referral URL conventions are documented in [`docs/GROWTH-STRATEGY.md`](GROWTH-STRATEGY.md); UTM tags alone do not verify analytics or conversion events.
 - Do not add image-generation features or duplicate Modelify.fit product capabilities. Case studies must distinguish the two Modelify.fit showcases from the three synthetic teaching examples.
-- End-to-end attribution and funnel analytics are deferred from this maintenance cycle. No PostHog validation is planned.
+- End-to-end attribution and funnel analytics remain deferred from this maintenance cycle unless real conversion evidence makes them a priority.
 - The mirror workflow skips Dependabot-triggered runs because repository secrets are not exposed to those workflows. Ordinary branch and main mirror runs should continue normally. Never print or commit token values.
 
 ## Release principle
