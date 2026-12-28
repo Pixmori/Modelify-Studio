@@ -71,7 +71,11 @@ All tools run locally with **zero API keys**:
   pnpm install
   pnpm --filter @modelify-studio/garment-check build
   node tools/garment-check/dist/cli.js --preset amazon path/to/garment.jpg
+  # Batch-check a folder and save a structured JSON report
+  node tools/garment-check/dist/cli.js --preset amazon --report reports/amazon-batch.json path/to/images
   ```
+
+  The versioned report includes the selected preset, generation timestamp, pass/fail/warning totals, and per-image findings. `--json` keeps its existing stdout array format; combine it with `--report` to produce both outputs.
 
 - **Fashion MCP Toolkit** ([setup and tool guide](docs/FASHION_MCP.md)) — connect `tools/garment-check/dist/mcp.js` to Claude, Cursor, or Codex over stdio. It exposes `check_garment_images`, `get_garment_qa_rules`, and `generate_fashion_prompt` for local image QA and structured fashion-prompt preparation with zero API keys. For remote generation after local QA, see the [Modelify Agent API v1 (OAuth 2.1 PKCE) integration guide](docs/FASHION_MCP.md#connecting-to-modelify-agent-api-v1-remote-generation).
 
