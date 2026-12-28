@@ -21,11 +21,26 @@ pnpm --filter @modelify-studio/garment-check build
 pnpm --filter @modelify-studio/garment-check exec garment-check --preset ai-input examples/camel-wool-coat/garment-hanger.jpg
 ```
 
-Check an entire folder as JSON:
+Check a folder and print per-image results as JSON:
 
 ```bash
 pnpm --filter @modelify-studio/garment-check exec garment-check --preset amazon --json examples/camel-wool-coat
 ```
+
+Save a versioned batch report with run metadata and aggregate counts:
+
+```bash
+pnpm --filter @modelify-studio/garment-check exec garment-check --preset amazon --report reports/amazon-batch.json examples/camel-wool-coat
+```
+
+The saved report includes:
+
+- `schemaVersion` and an ISO-8601 `generatedAt` timestamp.
+- The selected preset.
+- A `summary` with total, passed, failed, and warning-finding counts.
+- The full per-image reports and individual rule findings.
+
+Use `--json --report <file>` to save the structured report and keep the existing per-image JSON array on stdout for scripts that already consume it. The CLI creates missing report directories and refuses to overwrite an input image.
 
 ## Presets
 
