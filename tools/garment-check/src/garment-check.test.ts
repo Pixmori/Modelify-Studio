@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { PNG } from "pngjs";
-import { analyzeImageBuffer } from "./index.js";
+import { analyzeImageBuffer, createBatchReport } from "./index.js";
 import { runCheckTool } from "./mcp.js";
 import { generateFashionPrompt, getGarmentQaRules } from "./fashion-workflow.js";
 
@@ -58,6 +60,54 @@ test("analyzes real example JPEG in repository", () => {
   assert.equal(report.format, "jpeg");
   assert.equal(report.width, 768);
   assert.equal(report.height, 1024);
+});
+
+test("batch report includes a stable schema, summary counts, and warning totals", () => {
+  const warningImage = analyzeImageBuffer("warning.png", makeSolidPng(700, 700, [255, 255, 255], [20, 20, 20]), "ai-input");
+  const failedImage = analyzeImageBuffer("failed.png", makeSolidPng(400, 400, [255, 255, 255], [20, 20, 20]), "ai-input");
+  const report = createBatchReport(
+    [warningImage, failedImage],
+    "ai-input",
+    new Date("2026-12-28T00:00:00.000Z")
+  );
+
+  assert.equal(report.schemaVersion, "1.0.0");
+  assert.equal(report.generatedAt, "2026-12-28T00:00:00.000Z");
+  assert.equal(report.preset, "ai-input");
+  assert.deepEqual(report.summary, { total: 2, passed: 1, failed: 1, warnings: 1 });
+  assert.equal(report.reports.length, 2);
+});
+
+test("CLI writes a structured batch report while keeping --json stdout backward compatible", () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "garment-check-report-"));
+  const reportPath = path.join(tempDir, "nested", "batch-report.json");
+  const samplePath = path.resolve("../../examples/camel-wool-coat/garment-hanger.jpg");
+  const cliPath = path.resolve("dist/cli.js");
+
+  try {
+    const result = spawnSync(
+      process.execPath,
+      [cliPath, "--preset", "ai-input", "--json", "--report", reportPath, samplePath],
+      { encoding: "utf8" }
+    );
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stderr, /JSON report written to/);
+    assert.ok(fs.existsSync(reportPath));
+
+    const savedReport = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+    assert.equal(savedReport.schemaVersion, "1.0.0");
+    assert.equal(savedReport.preset, "ai-input");
+    assert.equal(savedReport.summary.total, 1);
+    assert.equal(savedReport.summary.passed, 1);
+    assert.equal(savedReport.reports[0].file, samplePath);
+
+    const stdoutReports = JSON.parse(result.stdout);
+    assert.ok(Array.isArray(stdoutReports));
+    assert.equal(stdoutReports.length, 1);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 });
 
 test("MCP runCheckTool summarizes directory results", () => {
